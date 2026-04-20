@@ -1,0 +1,664 @@
+{
+  "base_url": "https://api.fishbowlapp.com/v4",
+  "created_at_epoch": 1776650323,
+  "seed_data": {
+    "ahmed": {
+      "userId": "69e2acfdd94ca357910f7bb5",
+      "feedId": "69e57540d2388363f6553018",
+      "feedName": "Testing Ahmed",
+      "postIds": {
+        "foreign_bowl_post": "69e5875d841149c7aeaf6566",
+        "own_bowl_post": "69e5878ca3a1a2cc8e5df66d"
+      }
+    },
+    "john": {
+      "userId": "69e241cd2d6f785eee9290ea",
+      "feedId": "69e575de1abc9b71e449b9e7",
+      "feedName": "Testing John",
+      "postIds": {
+        "foreign_bowl_post": "69e587d0c9a95f65783bbd97",
+        "own_bowl_post": "69e587fa24b8ba595fd90e41"
+      }
+    },
+    "membership_notes": {
+      "john_bowl_has_ahmed_and_john": true,
+      "ahmed_bowl_has_john": false
+    }
+  },
+  "setup_results": {
+    "ahmed_can_post_in_own_bowl": "69e58854d0a8481d354df750",
+    "ahmed_comment_on_john_own_post": true,
+    "john_comment_on_ahmed_own_post": false,
+    "ahmed_comment_id_on_john_post": "69e588542e60460465b81a01",
+    "john_comment_id_on_ahmed_post": null,
+    "ahmed_like_john_post": true,
+    "john_like_ahmed_post": false,
+    "thread_ahmed_to_john": "69e588550b04d0705991df29"
+  },
+  "http": {
+    "ahmed_create_post_in_own_bowl": {
+      "request": {
+        "method": "POST",
+        "url": "https://api.fishbowlapp.com/v4/post",
+        "json": {
+          "feedId": "69e57540d2388363f6553018",
+          "messageData": {
+            "linkPreviewDisabled": true,
+            "text": "setup post in Ahmed bowl"
+          },
+          "messageType": 0,
+          "signType": 0,
+          "userDefinedMentions": []
+        }
+      },
+      "response": {
+        "ok": true,
+        "status_code": 200,
+        "data": {
+          "text": "setup post in Ahmed bowl",
+          "likesCount": 0,
+          "likesCountIncludingComments": 0,
+          "reactionCounters": {
+            "like": 0,
+            "helpful": 0,
+            "smart": 0,
+            "funny": 0,
+            "uplifting": 0,
+            "_id": "69e58854d0a8481d354df751"
+          },
+          "reactionCountersIncludingComments": {
+            "like": 0,
+            "helpful": 0,
+            "smart": 0,
+            "funny": 0,
+            "uplifting": 0,
+            "_id": "69e58854d0a8481d354df752"
+          },
+          "userId": "69e2acfdd94ca357910f7bb5",
+          "publicationDate": null,
+          "postedCompanyName": "Tesla",
+          "postedCompanyId": "58b9e3e234937400103b0ac6",
+          "postedCompanyAlias": {
+            "aliasId": "5d2e6134a55e800020a646c6",
+            "aliasName": "Tesla",
+            "_id": "69e58854d0a8481d354df753"
+          },
+          "postedProfessionalTitleId": "575194dc7e996ae91dd6bf73",
+          "sign": {
+            "signType": 0,
+            "signAccent": 0,
+            "companyDisplayName": "Tesla",
+            "professionalTitle": "Analyst",
+            "jobTitle": {
+              "jobTitleId": 8622,
+              "gocId": 100147,
+              "mGocId": 10006
+            },
+            "gender": "Male",
+            "ageRange": "30-35 years",
+            "userColor": "999999",
+            "_id": "69e58854d0a8481d354df754",
+            "firstLastName": {
+              "profileDiscoverableToPublic": false
+            }
+          },
+          "postedCompanyDisplayName": "Tesla",
+          "visibleOnlyForOwner": true,
+          "hiddingMeta": [
+            {
+              "hideDate": "2026-04-20T01:58:44.195Z",
+              "reason": "blockIp - not supported countries",
+              "_id": "69e58854d0a8481d354df755"
+            }
+          ],
+          "feedId": "69e57540d2388363f6553018",
+          "feedType": 2,
+          "division": "Data Science",
+          "commentsCount": 0,
+          "availableForConsolidatedFeeds": true,
+          "points": 0,
+          "timeBasedPoints": 1776650324,
+          "federationPoints": 1776650324,
+          "messageType": 0,
+          "messageData": {
+            "text": "setup post in Ahmed bowl",
+            "linkMetadata": null
+          },
+          "userDefinedMentions": [],
+          "customSentimentVisibilityScore": -1,
+          "hiddenInCompanyHub": false,
+          "handleUrl": "setup-post-in-ahmed-bowl",
+          "tags": [],
+          "sharesCount": 0,
+          "SEOCategories": [],
+          "mentionedTitles": [],
+          "bowlMemberBadges": [
+            1
+          ],
+          "globalBadges": [],
+          "createdInPublicFeed": false,
+          "isQuestionPost": false,
+          "contentFederationMode": 0,
+          "postedUserRegionId": "61891c8e2ca26eaffdf8d90f",
+          "isFeatured": false,
+          "isApprovedForCbLight": null,
+          "feedRegion": "61891c8e2ca26eaffdf8d90f",
+          "originService": "fishbowl-ws",
+          "headline": {
+            "generating": true
+          },
+          "vectorEmbedding": [],
+          "isOrganic": true,
+          "_id": "69e58854d0a8481d354df750",
+          "likes": [],
+          "date": "2026-04-20T01:58:44.204Z",
+          "classifications": [],
+          "mentions": [],
+          "contentCategories": [],
+          "manualClassificationData": [],
+          "topComments": [],
+          "topReactions": [],
+          "__v": 0,
+          "isUsersFirstPost": false,
+          "cannotPin": true,
+          "isProfileFollowedByCurrentUser": false,
+          "annotation": {},
+          "feedName": "Testing Ahmed",
+          "feedHandleUrl": "testing-ahmed",
+          "publicFeed": false,
+          "feedBackground": {
+            "from": "A46600",
+            "to": "D16500"
+          },
+          "feedFishIconColor": "6b0b0b",
+          "inBookmarks": false,
+          "joinMode": 0,
+          "feedNumberOfUsers": 1,
+          "feedNumberOfFollowers": 0,
+          "feedHideNumberOfUsers": false,
+          "canBeEmbedded": false,
+          "canComment": true,
+          "canJoinBowl": true
+        },
+        "headers": {
+          "Date": "Mon, 20 Apr 2026 01:58:44 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "Transfer-Encoding": "chunked",
+          "Connection": "keep-alive",
+          "set-cookie": "__cf_bm=mG8j8SXswdHLsyMAc6MV_qs1c3aq1aVZ6XsyMWrLaSI-1776650323.9083905-1.0.1.1-_uJSDECQy0d1kpKCEHzjgiBVViCBlApURtjJF9b0fBayEdwT_NleiXWcIhth6KPpEQF_zrHF5nOCqTgANHdXsRpwWUcGqY6X5xzlTv0m6jtEpgkkh7hNKVKUy1M.8r39; HttpOnly; Secure; Path=/; Domain=fishbowlapp.com; Expires=Mon, 20 Apr 2026 02:28:44 GMT",
+          "X-Content-Type-Options": "nosniff",
+          "Access-Control-Allow-Origin": "https://fishbowlapp.com",
+          "Vary": "Origin",
+          "Access-Control-Allow-Credentials": "true",
+          "Surrogate-Control": "no-store",
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          "Expires": "0",
+          "ETag": "W/\"a16-crzIsB00nasgAHz+avPU5z3uXPA\"",
+          "cf-cache-status": "DYNAMIC",
+          "Content-Encoding": "br",
+          "Server": "cloudflare",
+          "CF-RAY": "9ef08bac6e9ce18f-MRS",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        }
+      }
+    },
+    "ahmed_comment_on_john_post": {
+      "request": {
+        "method": "POST",
+        "url": "https://api.fishbowlapp.com/v4/comment",
+        "json": {
+          "commentType": 0,
+          "contentId": "69e587fa24b8ba595fd90e41",
+          "messageData": {
+            "linkPreviewDisabled": true,
+            "text": "setup comment from Ahmed on John post"
+          },
+          "messageType": 0,
+          "signType": 0
+        }
+      },
+      "response": {
+        "ok": true,
+        "status_code": 200,
+        "data": {
+          "text": "setup comment from Ahmed on John post",
+          "likesCount": 0,
+          "reactionCounters": {
+            "like": 0,
+            "helpful": 0,
+            "smart": 0,
+            "funny": 0,
+            "uplifting": 0
+          },
+          "userId": "69e2acfdd94ca357910f7bb5",
+          "postId": "69e587fa24b8ba595fd90e41",
+          "commentType": 0,
+          "companyName": "Tesla",
+          "companyId": "58b9e3e234937400103b0ac6",
+          "postedCompanyAlias": {
+            "aliasId": "5d2e6134a55e800020a646c6",
+            "aliasName": "Tesla"
+          },
+          "postedProfessionalTitleId": "575194dc7e996ae91dd6bf73",
+          "companyDisplayName": "Tesla 1",
+          "sign": {
+            "signType": 0,
+            "signAccent": 0,
+            "displayNumber": 1,
+            "companyDisplayName": "Tesla",
+            "professionalTitle": "Analyst",
+            "jobTitle": {
+              "jobTitleId": 8622,
+              "gocId": 100147,
+              "mGocId": 10006
+            },
+            "userColor": "999999",
+            "_id": "69e588542e60460465b81a03",
+            "firstLastName": {
+              "profileDiscoverableToPublic": false
+            }
+          },
+          "messageType": 0,
+          "messageData": {
+            "text": "setup comment from Ahmed on John post",
+            "linkMetadata": null
+          },
+          "customSentimentVisibilityScore": -1,
+          "repliesPreviews": [],
+          "repliesCount": 0,
+          "feedId": "69e575de1abc9b71e449b9e7",
+          "feedType": 2,
+          "bowlMemberBadges": [],
+          "globalBadges": [],
+          "userDefinedMentions": [],
+          "feedRegion": "61891c8e2ca26eaffdf8d90f",
+          "toxicity": {
+            "lastUpdate": "2026-04-20T01:58:44.546Z"
+          },
+          "originService": "fishbowl-ws",
+          "createdInPublicFeed": false,
+          "vectorEmbedding": [],
+          "isOrganic": true,
+          "_id": "69e588542e60460465b81a01",
+          "likes": [],
+          "date": "2026-04-20T01:58:44.546Z",
+          "contentCategories": [],
+          "__v": 0,
+          "cannotPin": true,
+          "isProfileFollowedByCurrentUser": false,
+          "annotation": {},
+          "feedName": "Testing John",
+          "feedHandleUrl": "testing-john",
+          "publicFeed": false,
+          "feedBackground": {
+            "from": "FFA069",
+            "to": "F95267"
+          },
+          "feedFishIconColor": "9d2222",
+          "inBookmarks": false,
+          "joinMode": 1,
+          "feedNumberOfUsers": 2,
+          "feedNumberOfFollowers": 0,
+          "feedHideNumberOfUsers": false,
+          "feedPendingJoinRequest": false,
+          "canBeEmbedded": false,
+          "canComment": true,
+          "canJoinBowl": true
+        },
+        "headers": {
+          "Date": "Mon, 20 Apr 2026 01:58:44 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "Transfer-Encoding": "chunked",
+          "Connection": "keep-alive",
+          "X-Content-Type-Options": "nosniff",
+          "Access-Control-Allow-Origin": "https://fishbowlapp.com",
+          "Vary": "Origin",
+          "Access-Control-Allow-Credentials": "true",
+          "Surrogate-Control": "no-store",
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          "Expires": "0",
+          "ETag": "W/\"6d5-kApus689WyOs5P0TQ6Bw7d11XOg\"",
+          "cf-cache-status": "DYNAMIC",
+          "Content-Encoding": "br",
+          "Server": "cloudflare",
+          "CF-RAY": "9ef08bafc9a0e18f-MRS",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        }
+      }
+    },
+    "john_comment_on_ahmed_post": {
+      "request": {
+        "method": "POST",
+        "url": "https://api.fishbowlapp.com/v4/comment",
+        "json": {
+          "commentType": 0,
+          "contentId": "69e5878ca3a1a2cc8e5df66d",
+          "messageData": {
+            "linkPreviewDisabled": true,
+            "text": "setup comment from John on Ahmed post"
+          },
+          "messageType": 0,
+          "signType": 0
+        }
+      },
+      "response": {
+        "ok": false,
+        "status_code": 401,
+        "data": {
+          "message": "User cannot use this crowd",
+          "error": {
+            "error": "User cannot use this crowd",
+            "message": "User cannot use this crowd",
+            "errorCode": 103,
+            "status": 401
+          }
+        },
+        "headers": {
+          "Date": "Mon, 20 Apr 2026 01:58:45 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Length": "155",
+          "Connection": "keep-alive",
+          "X-Content-Type-Options": "nosniff",
+          "Access-Control-Allow-Origin": "https://fishbowlapp.com",
+          "Vary": "Origin",
+          "Access-Control-Allow-Credentials": "true",
+          "Surrogate-Control": "no-store",
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          "Expires": "0",
+          "ETag": "W/\"9b-+OAyAUQlhSmvYRo5PED+gp22s98\"",
+          "cf-cache-status": "DYNAMIC",
+          "Server": "cloudflare",
+          "CF-RAY": "9ef08bb2fc5ce18f-MRS",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        }
+      }
+    },
+    "ahmed_like_john_post": {
+      "request": {
+        "method": "POST",
+        "url": "https://api.fishbowlapp.com/v4/post/69e587fa24b8ba595fd90e41/like",
+        "json": {
+          "reactionType": 0,
+          "signType": 0
+        }
+      },
+      "response": {
+        "ok": true,
+        "status_code": 200,
+        "data": {
+          "id": "69e587fa24b8ba595fd90e41"
+        },
+        "headers": {
+          "Date": "Mon, 20 Apr 2026 01:58:45 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Length": "33",
+          "Connection": "keep-alive",
+          "X-Content-Type-Options": "nosniff",
+          "Access-Control-Allow-Origin": "https://fishbowlapp.com",
+          "Vary": "Origin",
+          "Access-Control-Allow-Credentials": "true",
+          "Surrogate-Control": "no-store",
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          "Expires": "0",
+          "ETag": "W/\"21-XUe50aS10vlcQftwDjwjNjQDS0o\"",
+          "cf-cache-status": "DYNAMIC",
+          "Server": "cloudflare",
+          "CF-RAY": "9ef08bb4ce07e18f-MRS",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        }
+      }
+    },
+    "john_like_ahmed_post": {
+      "request": {
+        "method": "POST",
+        "url": "https://api.fishbowlapp.com/v4/post/69e5878ca3a1a2cc8e5df66d/like",
+        "json": {
+          "reactionType": 0,
+          "signType": 0
+        }
+      },
+      "response": {
+        "ok": false,
+        "status_code": 401,
+        "data": {
+          "message": "User cannot use this crowd",
+          "error": {
+            "error": "User cannot use this crowd",
+            "message": "User cannot use this crowd",
+            "errorCode": 103,
+            "status": 401
+          }
+        },
+        "headers": {
+          "Date": "Mon, 20 Apr 2026 01:58:45 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "Content-Length": "155",
+          "Connection": "keep-alive",
+          "X-Content-Type-Options": "nosniff",
+          "Access-Control-Allow-Origin": "https://fishbowlapp.com",
+          "Vary": "Origin",
+          "Access-Control-Allow-Credentials": "true",
+          "Surrogate-Control": "no-store",
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          "Expires": "0",
+          "ETag": "W/\"9b-+OAyAUQlhSmvYRo5PED+gp22s98\"",
+          "cf-cache-status": "DYNAMIC",
+          "Server": "cloudflare",
+          "CF-RAY": "9ef08bb66fb8e18f-MRS",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        }
+      }
+    },
+    "thread_ahmed_to_john": {
+      "request": {
+        "method": "POST",
+        "url": "https://api.fishbowlapp.com/v4/thread",
+        "json": {
+          "feedId": "69e575de1abc9b71e449b9e7",
+          "sourceContentId": "69e587fa24b8ba595fd90e41",
+          "sourceContentType": 0,
+          "signType": 0,
+          "userId": "69e241cd2d6f785eee9290ea"
+        }
+      },
+      "response": {
+        "ok": true,
+        "status_code": 200,
+        "data": {
+          "_id": "69e588550b04d0705991df29",
+          "isContactThread": false,
+          "sourceContent": {
+            "id": "69e587fa24b8ba595fd90e41",
+            "parentId": null,
+            "type": 0
+          },
+          "creatorId": "69e2acfdd94ca357910f7bb5",
+          "friendDM": false,
+          "sourceFeed": {
+            "id": "69e575de1abc9b71e449b9e7",
+            "name": "Testing John",
+            "type": 2,
+            "background": {
+              "from": "FFA069",
+              "to": "F95267"
+            },
+            "fishIconColor": "9d2222"
+          },
+          "__v": 0,
+          "date": "2026-04-20T01:58:45.805Z",
+          "threadState": {
+            "firstMessageSent": false,
+            "lastInternalUserId": null,
+            "lastMessage": "\ud83d\udcac Attached Post",
+            "lastMessageDate": "2026-04-20T01:58:45.833Z",
+            "lastUserSign": ""
+          },
+          "users": [
+            {
+              "internalUserId": "69e588550a9e7c572b995621",
+              "userId": "69e2acfdd94ca357910f7bb5",
+              "accepted": true,
+              "sign": {
+                "type": 0,
+                "text": "Tesla"
+              },
+              "userColor": "ff5331",
+              "crowdName": "Tech",
+              "crowdId": "55375ce690f5eebe1d2a0f88",
+              "division": "",
+              "hasLeft": false,
+              "archivedByTheUser": false,
+              "pushSettings": {
+                "newMessage": true
+              }
+            },
+            {
+              "internalUserId": "69e588550a9e7c572b995622",
+              "userId": "69e241cd2d6f785eee9290ea",
+              "accepted": false,
+              "sign": {
+                "type": 5,
+                "text": "John Hammond (Delivery hero)"
+              },
+              "userColor": "13a1d0",
+              "firstName": "John",
+              "lastName": "Hammond",
+              "crowdName": "Tech",
+              "crowdId": "55375ce690f5eebe1d2a0f88",
+              "division": "Engineering",
+              "hasLeft": false,
+              "pushSettings": {
+                "newMessage": true
+              }
+            }
+          ],
+          "usersState": 1,
+          "_existingThread": false
+        },
+        "headers": {
+          "Date": "Mon, 20 Apr 2026 01:58:45 GMT",
+          "Content-Type": "application/json; charset=utf-8",
+          "Transfer-Encoding": "chunked",
+          "Connection": "keep-alive",
+          "X-Content-Type-Options": "nosniff",
+          "Access-Control-Allow-Origin": "https://fishbowlapp.com",
+          "Vary": "Origin",
+          "Access-Control-Allow-Credentials": "true",
+          "Surrogate-Control": "no-store",
+          "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+          "Expires": "0",
+          "ETag": "W/\"4d8-0CoNJwDOyuJqQRnsZiYgj2EG/qk\"",
+          "cf-cache-status": "DYNAMIC",
+          "Content-Encoding": "br",
+          "Server": "cloudflare",
+          "CF-RAY": "9ef08bb7b8bce18f-MRS",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        }
+      }
+    }
+  },
+  "notes": [
+    "This setup uses seed resources supplied by the user instead of trying to create bowls/posts first.",
+    "If an action fails, the corresponding result is left null and the response is captured under http."
+  ],
+  "dynamic_bowl_testing": {
+    "john_bowl_request_mode": {
+      "bowlId": "69e575de1abc9b71e449b9e7",
+      "adminUser": "69e241cd2d6f785eee9290ea",
+      "requesterUser": "69e2acfdd94ca357910f7bb5",
+      "incomingJoinRequests_sample": []
+    },
+    "ahmed_bowl_request_mode": {
+      "bowlId": "69e57540d2388363f6553018",
+      "adminUser": "69e2acfdd94ca357910f7bb5",
+      "requesterUser": "69e241cd2d6f785eee9290ea",
+      "incomingJoinRequests_sample": [
+        {
+          "_id": "69e241cd2d6f785eee9290ea",
+          "registrationDate": "2026-04-17T14:21:01.681Z",
+          "isUserLocked": false,
+          "crowdId": "55375ce690f5eebe1d2a0f88",
+          "companyId": "5f61f3c4f8667e001ad9a505",
+          "companyName": "Delivery hero",
+          "companyAlias": {
+            "aliasId": "60dfef6e498c7000038bb405",
+            "aliasName": "Delivery hero"
+          },
+          "isCompanyLocked": false,
+          "timezone": "Africa/Cairo",
+          "professionalTitle": "Administrative Assistant Hacker",
+          "jobTitle": null,
+          "professionalTitleState": 1,
+          "profileVisibilityRules": {
+            "location": false,
+            "gender": false,
+            "birthday": false
+          },
+          "profileBackgroundImageUrl": "https://dslntlv9vhjr4.cloudfront.net/profile_banners/banner_2.png",
+          "isDefaultProfileBackgroundImage": true,
+          "bio": null,
+          "firstName": "John",
+          "lastName": "Hammond",
+          "fishIconUrl": "https://dslntlv9vhjr4.cloudfront.net/fish_images/4.png",
+          "userColor": "13a1d0",
+          "division": "Engineering",
+          "profileUrl": null,
+          "schoolType": null,
+          "schoolLevel": null,
+          "companySubtype": 0,
+          "experience": [
+            {
+              "gdId": 38909714,
+              "companyId": "5f839f3e419bf9002b9cff7d",
+              "name": "Delivery hero",
+              "positions": [
+                {
+                  "gdId": "38931324",
+                  "location": null,
+                  "startDate": "2026-04-15T00:00:00.000Z",
+                  "endDate": "2026-04-15T00:00:00.000Z",
+                  "title": "Administrative Assistant",
+                  "jobTitle": {
+                    "jobTitleId": 15954,
+                    "gocId": 100369,
+                    "mGocId": 10005
+                  },
+                  "summary": "",
+                  "isCurrent": true,
+                  "_id": "69e52eaf72ba53d08e9ad8a5"
+                }
+              ],
+              "_id": "69e52eaf72ba53d08e9ad8a4"
+            }
+          ],
+          "education": [],
+          "currentEducation": null,
+          "socialNetworks": {
+            "linkedin": null,
+            "facebook": null,
+            "twitter": null,
+            "instagram": null,
+            "pinterest": null,
+            "behance": null,
+            "dribbble": null,
+            "tiktok": null
+          },
+          "companyIconUrl": null,
+          "points": 11.9375,
+          "hideLoveScore": false,
+          "joinReason": "please let me in",
+          "crowd": {
+            "name": "Tech",
+            "shortName": "Tech",
+            "iconUrl": "https://dslntlv9vhjr4.cloudfront.net/crowd_images/tech_9Hox4.png"
+          },
+          "numberOfFollowers": 0,
+          "invitedByBowlMember": false,
+          "followed": false,
+          "profileDiscoverableToPublic": false,
+          "isPublic": false
+        }
+      ]
+    }
+  }
+}

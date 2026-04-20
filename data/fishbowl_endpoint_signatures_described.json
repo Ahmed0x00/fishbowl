@@ -1,0 +1,5028 @@
+[
+  {
+    "path": "user/addressBook",
+    "method": "POST",
+    "request_body": "ContactsUploadRequestBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> F0(@gs.a ContactsUploadRequestBody);",
+    "category": "user-profile-auth",
+    "description": "Upload the user address book for contact discovery."
+  },
+  {
+    "path": "user/addressBookUpdate",
+    "method": "POST",
+    "request_body": "ContactsUpdateRequestBody",
+    "body_schema": {
+      "countryCode": "String",
+      "updates": "List<ContactUpdate>"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> b4(@gs.a ContactsUpdateRequestBody);",
+    "category": "user-profile-auth",
+    "description": "Submit incremental updates to the uploaded address book."
+  },
+  {
+    "path": "user/availableDivisions",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "List<String>",
+    "raw_signature": "List<String> w4();",
+    "category": "user-profile-auth",
+    "description": "Fetch the list of available company divisions for the user flow."
+  },
+  {
+    "path": "user/bowlsPushState",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "List<BackendBowl>",
+    "raw_signature": "List<BackendBowl> d2();",
+    "category": "user-profile-auth",
+    "description": "Fetch the user bowl push-notification state."
+  },
+  {
+    "path": "user/changeCompany",
+    "method": "POST",
+    "request_body": "UpdateCompanyBody",
+    "body_schema": {
+      "data": "Data",
+      "provider": "String",
+      "linkedinId": "String",
+      "name": "String",
+      "apikey": "String",
+      "company": "CompanyParams",
+      "division": "String",
+      "email": "String",
+      "validationCode": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User L2(@gs.a UpdateCompanyBody);",
+    "category": "user-profile-auth",
+    "description": "Change or verify the user company profile data."
+  },
+  {
+    "path": "user/changeTitle",
+    "method": "POST",
+    "request_body": "ChangeTitleBody",
+    "body_schema": {
+      "professionalTitle": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ChangeTitleResponse",
+    "raw_signature": "ChangeTitleResponse n3(@gs.a ChangeTitleBody);",
+    "category": "user-profile-auth",
+    "description": "Update the user professional title."
+  },
+  {
+    "path": "user/checklist/markAsSeen",
+    "method": "POST",
+    "request_body": "MarkTutorialOptionRequestBody",
+    "body_schema": {
+      "option": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse v0(@gs.a MarkTutorialOptionRequestBody);",
+    "category": "user-profile-auth",
+    "description": "Mark an onboarding or tutorial checklist option as seen."
+  },
+  {
+    "path": "user/companyMentions",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<PostModel>",
+    "raw_signature": "ArrayList<PostModel> V1(@gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "user-profile-auth",
+    "description": "Fetch posts or mentions related to the user company mentions feed."
+  },
+  {
+    "path": "user/confirmTermsOfUse",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse s4();",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/confirmTermsOfUseForLegacyUser",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse E3();",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/currentBowls/removeSuggestions",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ArrayList<BackendBowl>",
+    "raw_signature": "ArrayList<BackendBowl> Q1();",
+    "category": "user-profile-auth",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "user/currentFeeds",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ArrayList<BackendBowl>",
+    "raw_signature": "ArrayList<BackendBowl> a4();",
+    "category": "user-profile-auth",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "user/deactivateProfile",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> l2();",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/educationRecords/add",
+    "method": "POST",
+    "request_body": "UserExperienceRequest",
+    "body_schema": {
+      "companyName": "String",
+      "degree": "String",
+      "description": "String",
+      "endDate": "i",
+      "field": "String",
+      "graduationDate": "i",
+      "_id": "String",
+      "isCurrent": "Boolean",
+      "schoolName": "String",
+      "startDate": "i",
+      "summary": "String",
+      "title": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User t1(@gs.a UserExperienceRequest);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/educationRecords/edit",
+    "method": "POST",
+    "request_body": "UserExperienceRequest",
+    "body_schema": {
+      "companyName": "String",
+      "degree": "String",
+      "description": "String",
+      "endDate": "i",
+      "field": "String",
+      "graduationDate": "i",
+      "_id": "String",
+      "isCurrent": "Boolean",
+      "schoolName": "String",
+      "startDate": "i",
+      "summary": "String",
+      "title": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User X(@gs.a UserExperienceRequest);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/educationRecords/remove",
+    "method": "POST",
+    "request_body": "UserExperienceRequest",
+    "body_schema": {
+      "companyName": "String",
+      "degree": "String",
+      "description": "String",
+      "endDate": "i",
+      "field": "String",
+      "graduationDate": "i",
+      "_id": "String",
+      "isCurrent": "Boolean",
+      "schoolName": "String",
+      "startDate": "i",
+      "summary": "String",
+      "title": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User n1(@gs.a UserExperienceRequest);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/emails",
+    "method": "POST",
+    "request_body": "UserValidationModel",
+    "body_schema": {
+      "email": "String",
+      "validationCode": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User G2(@gs.a UserValidationModel);",
+    "category": "user-profile-auth",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "user/emails",
+    "method": "DELETE",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"email\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User z1(@gs.t \"email\" String);",
+    "category": "user-profile-auth",
+    "description": "Delete the target resource."
+  },
+  {
+    "path": "user/emails/requestValidationCode",
+    "method": "POST",
+    "request_body": "UserValidationModel",
+    "body_schema": {
+      "email": "String",
+      "validationCode": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse t4(@gs.a UserValidationModel);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/emails/setPrimary",
+    "method": "POST",
+    "request_body": "UserValidationModel",
+    "body_schema": {
+      "email": "String",
+      "validationCode": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User y2(@gs.a UserValidationModel);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/excludeFromSearch",
+    "method": "DELETE",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "PrivacyResponse",
+    "raw_signature": "PrivacyResponse H0();",
+    "category": "user-profile-auth",
+    "description": "Delete the target resource."
+  },
+  {
+    "path": "user/excludeFromSearch",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "PrivacyResponse",
+    "raw_signature": "PrivacyResponse V3();",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/experienceRecords/addPosition",
+    "method": "POST",
+    "request_body": "UserExperienceRequest",
+    "body_schema": {
+      "companyName": "String",
+      "degree": "String",
+      "description": "String",
+      "endDate": "i",
+      "field": "String",
+      "graduationDate": "i",
+      "_id": "String",
+      "isCurrent": "Boolean",
+      "schoolName": "String",
+      "startDate": "i",
+      "summary": "String",
+      "title": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User v1(@gs.a UserExperienceRequest);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/experienceRecords/editPosition",
+    "method": "POST",
+    "request_body": "UserExperienceRequest",
+    "body_schema": {
+      "companyName": "String",
+      "degree": "String",
+      "description": "String",
+      "endDate": "i",
+      "field": "String",
+      "graduationDate": "i",
+      "_id": "String",
+      "isCurrent": "Boolean",
+      "schoolName": "String",
+      "startDate": "i",
+      "summary": "String",
+      "title": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User c3(@gs.a UserExperienceRequest);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/experienceRecords/removePosition",
+    "method": "POST",
+    "request_body": "UserExperienceRequest",
+    "body_schema": {
+      "companyName": "String",
+      "degree": "String",
+      "description": "String",
+      "endDate": "i",
+      "field": "String",
+      "graduationDate": "i",
+      "_id": "String",
+      "isCurrent": "Boolean",
+      "schoolName": "String",
+      "startDate": "i",
+      "summary": "String",
+      "title": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User r2(@gs.a UserExperienceRequest);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/followers",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"search\"",
+        "type": "String"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<User>",
+    "raw_signature": "ArrayList<User> K4(@gs.t \"search\" String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "user-profile-auth",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "user/lockState",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "LockState",
+    "raw_signature": "LockState X4();",
+    "category": "user-profile-auth",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "user/login",
+    "method": "POST",
+    "request_body": "ValidateUserRequestBody",
+    "body_schema": {
+      "phoneValidationCode": "String",
+      "provider": "String",
+      "data": "ProviderData",
+      "apikey": "String",
+      "companyLinkedinId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "LoginUserResponse",
+    "raw_signature": "LoginUserResponse R0(@gs.a ValidateUserRequestBody);",
+    "category": "user-profile-auth",
+    "description": "Authenticate or log in the user."
+  },
+  {
+    "path": "user/newSession",
+    "method": "POST",
+    "request_body": "CreateSessionBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "SessionResponse",
+    "raw_signature": "SessionResponse V4(@gs.a CreateSessionBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/notifications",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "List<Notification>",
+    "raw_signature": "List<Notification> T3();",
+    "category": "user-profile-auth",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "user/notifications/count",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "NotificationsCountResponse",
+    "raw_signature": "NotificationsCountResponse J3();",
+    "category": "user-profile-auth",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "user/phone",
+    "method": "POST",
+    "request_body": "PhoneValidateBody",
+    "body_schema": {
+      "phoneValidationCode": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User i3(@gs.a PhoneValidateBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/providers/auth",
+    "method": "POST",
+    "request_body": "EmailLoginBody",
+    "body_schema": {
+      "data": "Data",
+      "secretKey": "String",
+      "timezone": "String",
+      "token": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse G4(@gs.a EmailLoginBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/providers/link",
+    "method": "POST",
+    "request_body": "ValidateUserRequestBody",
+    "body_schema": {
+      "phoneValidationCode": "String",
+      "provider": "String",
+      "data": "ProviderData",
+      "apikey": "String",
+      "companyLinkedinId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User g0(@gs.a ValidateUserRequestBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/providers/reactivate",
+    "method": "POST",
+    "request_body": "ValidateRequest",
+    "body_schema": {
+      "data": "ValidateData",
+      "provider": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "LoginUserResponse",
+    "raw_signature": "LoginUserResponse F2(@gs.a ValidateRequest);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/providers/reactivate",
+    "method": "POST",
+    "request_body": "ValidateUserRequestBody",
+    "body_schema": {
+      "phoneValidationCode": "String",
+      "provider": "String",
+      "data": "ProviderData",
+      "apikey": "String",
+      "companyLinkedinId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "LoginUserResponse",
+    "raw_signature": "LoginUserResponse e0(@gs.a ValidateUserRequestBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/providers/validate",
+    "method": "POST",
+    "request_body": "ValidateUserRequestBody",
+    "body_schema": {
+      "phoneValidationCode": "String",
+      "provider": "String",
+      "data": "ProviderData",
+      "apikey": "String",
+      "companyLinkedinId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ValidateUserResponse",
+    "raw_signature": "ValidateUserResponse H2(@gs.a ValidateUserRequestBody);",
+    "category": "user-profile-auth",
+    "description": "Validate a user, payload, or verification token."
+  },
+  {
+    "path": "user/register",
+    "method": "POST",
+    "request_body": "CreateUserBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "LoginUserResponse",
+    "raw_signature": "LoginUserResponse k0(@gs.a CreateUserBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/removeProfileBackgroundImage",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ProfileImageResponse",
+    "raw_signature": "ProfileImageResponse Z0();",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/removeProfileImage",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse w3();",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/requestLnReview",
+    "method": "POST",
+    "request_body": "LinkedInReviewBody",
+    "body_schema": {
+      "lnUrl": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse e1(@gs.a LinkedInReviewBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/search?includeSelf=true",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<User>",
+    "raw_signature": "ArrayList<User> H1(@gs.t \"q\" String);",
+    "category": "user-profile-auth",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "user/setLnProfileImageAsDefault",
+    "method": "POST",
+    "request_body": "LnTokenBody",
+    "body_schema": {
+      "token": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ProfileImageResponse",
+    "raw_signature": "ProfileImageResponse m2(@gs.a LnTokenBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/trackCompanyBowlTutorialShown",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse z3();",
+    "category": "user-profile-auth",
+    "description": "Track an analytics or activity event."
+  },
+  {
+    "path": "user/trackEmailConfirmationPopupShown",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse l1();",
+    "category": "user-profile-auth",
+    "description": "Track an analytics or activity event."
+  },
+  {
+    "path": "user/trackRulesPopupShown",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse Z2();",
+    "category": "user-profile-auth",
+    "description": "Track an analytics or activity event."
+  },
+  {
+    "path": "user/trackTutorialEnd",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> s1();",
+    "category": "user-profile-auth",
+    "description": "Track an analytics or activity event."
+  },
+  {
+    "path": "user/update",
+    "method": "POST",
+    "request_body": "UpdateProfileBody",
+    "body_schema": {
+      "birthday": "i",
+      "degree": "String",
+      "division": "String",
+      "educationRole": "EducationRole",
+      "firstName": "String",
+      "fishIcon": "String",
+      "gender": "String",
+      "graduationYear": "String",
+      "lastName": "String",
+      "profileUrl": "String",
+      "practiceAreas": "List<String>",
+      "pushSubscriptionStatus": "PushSettings"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User B3(@gs.a UpdateProfileBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/update",
+    "method": "POST",
+    "request_body": "UserLinkRequest",
+    "body_schema": {
+      "profileUrl": "String",
+      "socialNetworks": "SocialNetworks"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User g1(@gs.a UserLinkRequest);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/updatePushSubscriptionStatus",
+    "method": "POST",
+    "request_body": "PushSettings",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "User",
+    "raw_signature": "User f0(@gs.a PushSettings);",
+    "category": "user-profile-auth",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "user/uploadProfileBackgroundImage",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ProfileImageResponse",
+    "raw_signature": "ProfileImageResponse K2(@gs.q MultipartBody.Part);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/uploadProfileImage",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ProfileImageResponse",
+    "raw_signature": "ProfileImageResponse V0(@gs.q MultipartBody.Part);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/validateProperties",
+    "method": "POST",
+    "request_body": "ValidateUserPropertiesBody",
+    "body_schema": {
+      "provider": "String",
+      "apikey": "String",
+      "companyLinkedinId": "String",
+      "phone": "String",
+      "phoneValidationCode": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse M0(@gs.a ValidateUserPropertiesBody);",
+    "category": "user-profile-auth",
+    "description": "Validate a user, payload, or verification token."
+  },
+  {
+    "path": "user/validation/sendValidationMessage",
+    "method": "POST",
+    "request_body": "MobileNumberBody",
+    "body_schema": {
+      "deliveryForExistingUsersOnly": "boolean",
+      "secretKey": "String",
+      "token": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse W3(@gs.a MobileNumberBody);",
+    "category": "user-profile-auth",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "user/validation/validateMessageCode",
+    "method": "POST",
+    "request_body": "VerificationBody",
+    "body_schema": {
+      "email": "String",
+      "linkedinApikey": "String",
+      "code": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "MobileNumberVerificationResponse",
+    "raw_signature": "MobileNumberVerificationResponse A3(@gs.a VerificationBody);",
+    "category": "user-profile-auth",
+    "description": "Validate a message or email verification code."
+  },
+  {
+    "path": "user/yearInReview",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "YearInReviewResponse",
+    "raw_signature": "YearInReviewResponse v4();",
+    "category": "user-profile-auth",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "users/prefill/npi/{npiId}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"firsName\"",
+        "type": "String"
+      },
+      {
+        "name": "\"lastName\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "npiId",
+        "type": "String"
+      }
+    ],
+    "return_type": "NpiResponse",
+    "raw_signature": "NpiResponse l0(@gs.s npiId String, @gs.t \"firsName\" String, @gs.t \"lastName\" String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "users/props/specialities",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      },
+      {
+        "name": "CompanyInputScreen.CROWD_ID_TYPE_ARGUMENT",
+        "type": "String"
+      },
+      {
+        "name": "\"division\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<String>",
+    "raw_signature": "ArrayList<String> Y1(@gs.t \"q\" String, @gs.t CompanyInputScreen.CROWD_ID_TYPE_ARGUMENT String, @gs.t \"division\" String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "users/{id}/block",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse L3(@gs.s id String);",
+    "category": "other",
+    "description": "Block a user or target resource."
+  },
+  {
+    "path": "users/{id}/follow",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse z2(@gs.s id String);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "users/{id}/followingProfiles",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"search\"",
+        "type": "String"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<User>",
+    "raw_signature": "ArrayList<User> S3(@gs.s id String, @gs.t \"search\" String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "users/{id}/unfollow",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse F1(@gs.s id String);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "users/{userId}/mutualContacts",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "userId",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<User>",
+    "raw_signature": "List<User> E4(@gs.s userId String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "users/{userId}/mutualFeeds",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "userId",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<BackendBowl>",
+    "raw_signature": "List<BackendBowl> g3(@gs.s userId String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "users/{userId}/points",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "userId",
+        "type": "String"
+      }
+    ],
+    "return_type": "UserPointsResponse",
+    "raw_signature": "UserPointsResponse Y(@gs.s userId String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "users/{userId}/profile",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"populateMutualContacts\"",
+        "type": "boolean"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "userId",
+        "type": "String"
+      }
+    ],
+    "return_type": "User",
+    "raw_signature": "User N1(@gs.s userId String, @gs.t \"populateMutualContacts\" boolean);",
+    "category": "other",
+    "description": "Fetch profile data."
+  },
+  {
+    "path": "users/{userId}/profile",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "userId",
+        "type": "String"
+      }
+    ],
+    "return_type": "User",
+    "raw_signature": "User i2(@gs.s userId String);",
+    "category": "other",
+    "description": "Fetch profile data."
+  },
+  {
+    "path": "bowl",
+    "method": "POST",
+    "request_body": "CreateBowlBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl x1(@gs.a CreateBowlBody);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/consolidated/networkingBanner",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ArrayList<NetworkingUsersModel>",
+    "raw_signature": "ArrayList<NetworkingUsersModel> A0();",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/getBowlByJoinCode",
+    "method": "POST",
+    "request_body": "GetBowlByJoinCodeBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl e2(@gs.a GetBowlByJoinCodeBody);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/joinByCode",
+    "method": "POST",
+    "request_body": "JoinBowlByCodeBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl O2(@gs.a JoinBowlByCodeBody);",
+    "category": "other",
+    "description": "Join the target resource."
+  },
+  {
+    "path": "bowl/list",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"skip\"",
+        "type": "int"
+      },
+      {
+        "name": "\"limit\"",
+        "type": "int"
+      },
+      {
+        "name": "\"mode\"",
+        "type": "String"
+      },
+      {
+        "name": "CompanyInputScreen.CROWD_ID_TYPE_ARGUMENT",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<BackendBowl>",
+    "raw_signature": "ArrayList<BackendBowl> Z(@gs.t \"skip\" int, @gs.t \"limit\" int, @gs.t \"mode\" String, @gs.t CompanyInputScreen.CROWD_ID_TYPE_ARGUMENT String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/nameAvailable",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"name\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "AvailableResponse",
+    "raw_signature": "AvailableResponse Z3(@gs.t \"name\" String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "JobsFilterDef.QUERY",
+        "type": "String"
+      },
+      {
+        "name": "\"includeCurrentBowls\"",
+        "type": "boolean"
+      },
+      {
+        "name": "\"mode\"",
+        "type": "String"
+      },
+      {
+        "name": "\"addVerifiedCompanyBowls\"",
+        "type": "boolean"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<BackendBowl>",
+    "raw_signature": "ArrayList<BackendBowl> f4(@gs.t JobsFilterDef.QUERY String, @gs.t \"includeCurrentBowls\" boolean, @gs.t \"mode\" String, @gs.t \"addVerifiedCompanyBowls\" boolean);",
+    "category": "other",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "bowl/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "JobsFilterDef.QUERY",
+        "type": "String"
+      },
+      {
+        "name": "\"includeCurrentBowls\"",
+        "type": "boolean"
+      },
+      {
+        "name": "\"mode\"",
+        "type": "String"
+      },
+      {
+        "name": "\"addVerifiedCompanyBowls\"",
+        "type": "boolean"
+      },
+      {
+        "name": "CompanyInputScreen.CROWD_ID_TYPE_ARGUMENT",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<BackendBowl>",
+    "raw_signature": "ArrayList<BackendBowl> r3(@gs.t JobsFilterDef.QUERY String, @gs.t \"includeCurrentBowls\" boolean, @gs.t \"mode\" String, @gs.t \"addVerifiedCompanyBowls\" boolean, @gs.t CompanyInputScreen.CROWD_ID_TYPE_ARGUMENT String);",
+    "category": "other",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "bowl/searchBowlImage",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"search\"",
+        "type": "String"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<BowlPossibleImageResponse>",
+    "raw_signature": "List<BowlPossibleImageResponse> K1(@gs.t \"search\" String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "bowl/suggested",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"extended\"",
+        "type": "boolean"
+      },
+      {
+        "name": "\"mode\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<BackendBowl>",
+    "raw_signature": "ArrayList<BackendBowl> V2(@gs.t \"extended\" boolean, @gs.t \"mode\" String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/types",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "List<BowlType>",
+    "raw_signature": "List<BowlType> T4();",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/{bowlId}/about",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BowlAboutResponse",
+    "raw_signature": "BowlAboutResponse V(@gs.s bowlId String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/{bowlId}/blockUserByComment",
+    "method": "POST",
+    "request_body": "BlockUserRequest",
+    "body_schema": {
+      "commentId": "String",
+      "postId": "String",
+      "timeRange": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> K0(@gs.s bowlId String, @gs.a BlockUserRequest);",
+    "category": "other",
+    "description": "Block a user or target resource."
+  },
+  {
+    "path": "bowl/{bowlId}/blockUserByPost",
+    "method": "POST",
+    "request_body": "BlockUserRequest",
+    "body_schema": {
+      "commentId": "String",
+      "postId": "String",
+      "timeRange": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> w0(@gs.s bowlId String, @gs.a BlockUserRequest);",
+    "category": "other",
+    "description": "Block a user or target resource."
+  },
+  {
+    "path": "bowl/{bowlId}/changeDescription",
+    "method": "POST",
+    "request_body": "BowlInformation",
+    "body_schema": {
+      "description": "String",
+      "name": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl T1(@gs.s bowlId String, @gs.a BowlInformation);",
+    "category": "other",
+    "description": "Change or update the target setting or profile field."
+  },
+  {
+    "path": "bowl/{bowlId}/changeName",
+    "method": "POST",
+    "request_body": "BowlInformation",
+    "body_schema": {
+      "description": "String",
+      "name": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl u0(@gs.s bowlId String, @gs.a BowlInformation);",
+    "category": "other",
+    "description": "Change or update the target setting or profile field."
+  },
+  {
+    "path": "bowl/{bowlId}/changeRequestToJoinSettings",
+    "method": "POST",
+    "request_body": "RequestToJoinSettingsRequest",
+    "body_schema": {
+      "isJoinReasonRequired": "Boolean",
+      "isMultipleChoiceEnabled": "Boolean",
+      "multipleChoiceOptions": "ArrayList<MultipleChoiceOptions>",
+      "multipleChoiceQuestion": "String",
+      "shouldRequestPhoto": "Boolean"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> z0(@gs.s bowlId String, @gs.a RequestToJoinSettingsRequest);",
+    "category": "other",
+    "description": "Change or update the target setting or profile field."
+  },
+  {
+    "path": "bowl/{bowlId}/checkMultipleChoiceAnswer",
+    "method": "POST",
+    "request_body": "AnswerRequest",
+    "body_schema": {
+      "answer": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "MultipleChoiceAnswerResponse",
+    "raw_signature": "MultipleChoiceAnswerResponse p2(@gs.s bowlId String, @gs.a AnswerRequest);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{bowlId}/follow",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl Z1(@gs.s bowlId String);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{bowlId}/invite",
+    "method": "POST",
+    "request_body": "BackendContactsBodyForInvites",
+    "body_schema": {
+      "source": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> Q0(@gs.s bowlId String, @gs.a BackendContactsBodyForInvites);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{bowlId}/inviteCode",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "GetBowlInviteCodeResponse",
+    "raw_signature": "GetBowlInviteCodeResponse U2(@gs.s bowlId String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/{bowlId}/inviteLink",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "GetJoinLinkResponse",
+    "raw_signature": "GetJoinLinkResponse U1(@gs.s bowlId String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/{bowlId}/join",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl Q2(@gs.s bowlId String);",
+    "category": "other",
+    "description": "Join the target resource."
+  },
+  {
+    "path": "bowl/{bowlId}/joinToBowlByLink",
+    "method": "POST",
+    "request_body": "JoinBowlByLinkBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl f1(@gs.s bowlId String, @gs.a JoinBowlByLinkBody);",
+    "category": "other",
+    "description": "Join the target resource."
+  },
+  {
+    "path": "bowl/{bowlId}/leave",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "User",
+    "raw_signature": "User C2(@gs.s bowlId String);",
+    "category": "other",
+    "description": "Leave the target resource."
+  },
+  {
+    "path": "bowl/{bowlId}/networkingBanner",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<NetworkingUsersModel>",
+    "raw_signature": "ArrayList<NetworkingUsersModel> F4(@gs.s bowlId String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/{bowlId}/networkingStatus",
+    "method": "POST",
+    "request_body": "EnabledBody",
+    "body_schema": {
+      "enabled": "boolean"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse v3(@gs.s bowlId String, @gs.a EnabledBody);",
+    "category": "other",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "bowl/{bowlId}/networkingUsersWithThingsInCommon",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"type\"",
+        "type": "String"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<User>",
+    "raw_signature": "ArrayList<User> P1(@gs.s bowlId String, @gs.t \"type\" String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/{bowlId}/pushState",
+    "method": "POST",
+    "request_body": "DisabledPushTypes",
+    "body_schema": {
+      "networking": "Boolean",
+      "newPosts": "Boolean",
+      "roomKickoff": "Boolean"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "DisabledPushTypes",
+    "raw_signature": "DisabledPushTypes g4(@gs.s bowlId String, @gs.a DisabledPushTypes);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{bowlId}/uploadImage",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl b0(@gs.s bowlId String, @gs.q MultipartBody.Part);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{id}/approveAllJoinRequests",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse S(@gs.s id String);",
+    "category": "other",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "bowl/{id}/approveJoinRequest",
+    "method": "POST",
+    "request_body": "UserIdRequest",
+    "body_schema": {
+      "userId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse f3(@gs.s id String, @gs.a UserIdRequest);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{id}/cancelJoinRequest",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse U(@gs.s id String);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{id}/changeJoinMode",
+    "method": "POST",
+    "request_body": "JoinModeBody",
+    "body_schema": {
+      "joinMode": "int"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse N0(@gs.s id String, @gs.a JoinModeBody);",
+    "category": "other",
+    "description": "Change or update the target setting or profile field."
+  },
+  {
+    "path": "bowl/{id}/dismissAllJoinRequests",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse c2(@gs.s id String);",
+    "category": "other",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "bowl/{id}/dismissJoinRequest",
+    "method": "POST",
+    "request_body": "UserIdRequest",
+    "body_schema": {
+      "userId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse y1(@gs.s id String, @gs.a UserIdRequest);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{id}/incomingJoinRequests",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"sort\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<User>",
+    "raw_signature": "List<User> s3(@gs.s id String, @gs.t \"start\" int, @gs.t \"count\" int, @gs.t \"sort\" String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "bowl/{id}/requestJoin",
+    "method": "POST",
+    "request_body": "JoinReasonBody",
+    "body_schema": {
+      "joinReason": "String",
+      "multipleChoiceAnswer": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse M3(@gs.s id String, @gs.a JoinReasonBody);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{id}/requestJoin",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse u3(@gs.s id String, @gs.q MultipartBody.Part, @gs.r Map<String, RequestBody>);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowl/{id}/updateJoinRequestReason",
+    "method": "POST",
+    "request_body": "JoinReasonBody",
+    "body_schema": {
+      "joinReason": "String",
+      "multipleChoiceAnswer": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse C1(@gs.s id String, @gs.a JoinReasonBody);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "bowls/searchSimilar",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "JobsFilterDef.QUERY",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "BowlsListResponse",
+    "raw_signature": "BowlsListResponse N2(@gs.t JobsFilterDef.QUERY String);",
+    "category": "other",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "feed/consolidated/badgesCarousel",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ArrayList<PostModel>",
+    "raw_signature": "ArrayList<PostModel> a5();",
+    "category": "feed",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "feed/consolidated/hasNewPosts",
+    "method": "POST",
+    "request_body": "HasNewPostsBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "NewPostsResponse",
+    "raw_signature": "NewPostsResponse i1(@gs.a HasNewPostsBody);",
+    "category": "feed",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "feed/consolidated/meta",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ConsolidatedMetaResponse",
+    "raw_signature": "ConsolidatedMetaResponse d4();",
+    "category": "feed",
+    "description": "Fetch metadata for the target resource."
+  },
+  {
+    "path": "feed/consolidated/posts",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"sort\"",
+        "type": "String"
+      },
+      {
+        "name": "\"skipSystemMessages\"",
+        "type": "Boolean"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "TopPostsModel",
+    "raw_signature": "TopPostsModel d1(@gs.t \"start\" int, @gs.t \"count\" int, @gs.t \"sort\" String, @gs.t \"skipSystemMessages\" Boolean);",
+    "category": "feed",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "feed/{bowlId}/leaderDataPoints",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BowlLeaderDataResponse",
+    "raw_signature": "BowlLeaderDataResponse H3(@gs.s bowlId String);",
+    "category": "feed",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "feed/{bowlId}/prompts",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<PostModel>",
+    "raw_signature": "ArrayList<PostModel> j2(@gs.s bowlId String, @gs.t \"count\" int, @gs.t \"start\" int);",
+    "category": "feed",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "feed/{bowlId}/removeHistoricalPinnedPost",
+    "method": "POST",
+    "request_body": "PinnedPostsRequest",
+    "body_schema": {
+      "postId": "String",
+      "timeRange": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> d0(@gs.s bowlId String, @gs.a PinnedPostsRequest);",
+    "category": "feed",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "feed/{feedId}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"addNetworkingImages\"",
+        "type": "boolean"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BackendBowl",
+    "raw_signature": "BackendBowl p4(@gs.s feedId String, @gs.t \"addNetworkingImages\" boolean);",
+    "category": "feed",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "feed/{feedId}/admin/changeBowlLeaderVisibility",
+    "method": "POST",
+    "request_body": "State",
+    "body_schema": {
+      "state": "boolean"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse c0(@gs.s feedId String, @gs.a State);",
+    "category": "feed",
+    "description": "Change or update the target setting or profile field."
+  },
+  {
+    "path": "feed/{feedId}/deselectActiveBadge",
+    "method": "POST",
+    "request_body": "Badge",
+    "body_schema": {
+      "badgeType": "BadgeTypeEnum",
+      "enabled": "boolean",
+      "modelType": "int"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse p0(@gs.s feedId String, @gs.a Badge);",
+    "category": "feed",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "feed/{feedId}/hasNewPosts",
+    "method": "POST",
+    "request_body": "HasNewPostsBody",
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "NewPostsResponse",
+    "raw_signature": "NewPostsResponse I0(@gs.s feedId String, @gs.a HasNewPostsBody);",
+    "category": "feed",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "feed/{feedId}/meta",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "FeedMetaResponse",
+    "raw_signature": "FeedMetaResponse B1(@gs.s feedId String);",
+    "category": "feed",
+    "description": "Fetch metadata for the target resource."
+  },
+  {
+    "path": "feed/{feedId}/pinPost",
+    "method": "POST",
+    "request_body": "PinnedPostsRequest",
+    "body_schema": {
+      "postId": "String",
+      "timeRange": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse I4(@gs.s feedId String, @gs.a PinnedPostsRequest);",
+    "category": "feed",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "feed/{feedId}/posts",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"sort\"",
+        "type": "String"
+      },
+      {
+        "name": "\"category\"",
+        "type": "String"
+      },
+      {
+        "name": "\"showFeaturedPost\"",
+        "type": "byte"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "TopPostsModel",
+    "raw_signature": "TopPostsModel l3(@gs.s feedId String, @gs.t \"start\" int, @gs.t \"count\" int, @gs.t \"sort\" String, @gs.t \"category\" String, @gs.t \"showFeaturedPost\" byte);",
+    "category": "feed",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "feed/{feedId}/rooms",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<ConvoRoomModel>",
+    "raw_signature": "ArrayList<ConvoRoomModel> n0(@gs.s feedId String);",
+    "category": "feed",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "feed/{feedId}/searchWithComments",
+    "method": "POST",
+    "request_body": "SearchBody",
+    "body_schema": {
+      "paginationKey": "String",
+      "search": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "MyPostsResponse",
+    "raw_signature": "MyPostsResponse w2(@gs.s feedId String, @gs.a SearchBody);",
+    "category": "feed",
+    "description": "Search inside a feed including comments."
+  },
+  {
+    "path": "feed/{feedId}/selectActiveBadge",
+    "method": "POST",
+    "request_body": "Badge",
+    "body_schema": {
+      "badgeType": "BadgeTypeEnum",
+      "enabled": "boolean",
+      "modelType": "int"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse o4(@gs.s feedId String, @gs.a Badge);",
+    "category": "feed",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "feed/{feedId}/trackBadgeTutorialEnd",
+    "method": "POST",
+    "request_body": "BadgeTypeRequest",
+    "body_schema": {
+      "badgeType": "BadgeTypeEnum"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse P4(@gs.s feedId String, @gs.a BadgeTypeRequest);",
+    "category": "feed",
+    "description": "Track an analytics or activity event."
+  },
+  {
+    "path": "feed/{feedId}/unpinPost",
+    "method": "POST",
+    "request_body": "PinnedPostsRequest",
+    "body_schema": {
+      "postId": "String",
+      "timeRange": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse m3(@gs.s feedId String, @gs.a PinnedPostsRequest);",
+    "category": "feed",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "post",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "PostModel",
+    "raw_signature": "PostModel A4(@gs.q MultipartBody.Part, @gs.r Map<String, RequestBody>);",
+    "category": "posts",
+    "description": "Create a new post."
+  },
+  {
+    "path": "post",
+    "method": "POST",
+    "request_body": "RequestPostBody",
+    "body_schema": {
+      "feedId": "String",
+      "messageData": "MessageData",
+      "messageType": "FeedItemType",
+      "answers": "List<PollOptionDto>",
+      "signType": "SignType",
+      "suggestedQuestionCardId": "String",
+      "userDefinedMentions": "List<CompanyMention>",
+      "voteEndDate": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "PostModel",
+    "raw_signature": "PostModel C0(@gs.a RequestPostBody);",
+    "category": "posts",
+    "description": "Create a new post."
+  },
+  {
+    "path": "post/{bowlPostId}",
+    "method": "DELETE",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlPostId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse S0(@gs.s bowlPostId String);",
+    "category": "posts",
+    "description": "Delete a post by id."
+  },
+  {
+    "path": "post/{postId}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PostModel",
+    "raw_signature": "PostModel k1(@gs.s postId String);",
+    "category": "posts",
+    "description": "Fetch a single post by id."
+  },
+  {
+    "path": "post/{postId}/addToBookmarks",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse B4(@gs.s postId String);",
+    "category": "posts",
+    "description": "Bookmark a post."
+  },
+  {
+    "path": "post/{postId}/answerOption",
+    "method": "POST",
+    "request_body": "PollVoteBody",
+    "body_schema": {
+      "optionId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PollVoteOptionResponse",
+    "raw_signature": "PollVoteOptionResponse S1(@gs.s postId String, @gs.a PollVoteBody);",
+    "category": "posts",
+    "description": "Vote for a poll option on a post."
+  },
+  {
+    "path": "post/{postId}/comments",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"sort\"",
+        "type": "String"
+      },
+      {
+        "name": "\"companyPost\"",
+        "type": "Boolean"
+      },
+      {
+        "name": "\"direction\"",
+        "type": "String"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<CommentModel>",
+    "raw_signature": "ArrayList<CommentModel> S4(@gs.s postId String, @gs.t \"sort\" String, @gs.t \"companyPost\" Boolean, @gs.t \"direction\" String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "posts",
+    "description": "Fetch comments for a post."
+  },
+  {
+    "path": "post/{postId}/comments",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"timestamp\"",
+        "type": "Long"
+      },
+      {
+        "name": "\"direction\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<CommentModel>",
+    "raw_signature": "ArrayList<CommentModel> X2(@gs.s postId String, @gs.t \"timestamp\" Long, @gs.t \"direction\" String);",
+    "category": "posts",
+    "description": "Fetch comments for a post."
+  },
+  {
+    "path": "post/{postId}/dislike",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> o0(@gs.s postId String);",
+    "category": "posts",
+    "description": "Remove or send a dislike on a post."
+  },
+  {
+    "path": "post/{postId}/edit",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PostModel",
+    "raw_signature": "PostModel O4(@gs.s postId String, @gs.q MultipartBody.Part, @gs.r Map<String, RequestBody>);",
+    "category": "posts",
+    "description": "Edit an existing post."
+  },
+  {
+    "path": "post/{postId}/edit",
+    "method": "POST",
+    "request_body": "RequestPostBody",
+    "body_schema": {
+      "feedId": "String",
+      "messageData": "MessageData",
+      "messageType": "FeedItemType",
+      "answers": "List<PollOptionDto>",
+      "signType": "SignType",
+      "suggestedQuestionCardId": "String",
+      "userDefinedMentions": "List<CompanyMention>",
+      "voteEndDate": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PostModel",
+    "raw_signature": "PostModel j1(@gs.s postId String, @gs.a RequestPostBody);",
+    "category": "posts",
+    "description": "Edit an existing post."
+  },
+  {
+    "path": "post/{postId}/highlightedComments",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"higlightType\"",
+        "type": "Integer"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<CommentModel>",
+    "raw_signature": "List<CommentModel> X0(@gs.s postId String, @gs.t \"higlightType\" Integer);",
+    "category": "posts",
+    "description": "Fetch highlighted comments for a post."
+  },
+  {
+    "path": "post/{postId}/like",
+    "method": "POST",
+    "request_body": "SignTypeRequestBody",
+    "body_schema": {
+      "reactionType": "ReactionType",
+      "signType": "SignType"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> q1(@gs.s postId String, @gs.a SignTypeRequestBody);",
+    "category": "posts",
+    "description": "React to or like a post."
+  },
+  {
+    "path": "post/{postId}/meta",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PostMetaResponse",
+    "raw_signature": "PostMetaResponse h1(@gs.s postId String);",
+    "category": "posts",
+    "description": "Fetch metadata for a post."
+  },
+  {
+    "path": "post/{postId}/removeFromBookmarks",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse M1(@gs.s postId String);",
+    "category": "posts",
+    "description": "Remove a post bookmark."
+  },
+  {
+    "path": "post/{postId}/share",
+    "method": "POST",
+    "request_body": "BackendContactsBodyForInvites",
+    "body_schema": {
+      "source": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> v2(@gs.s postId String, @gs.a BackendContactsBodyForInvites);",
+    "category": "posts",
+    "description": "Share a post with contacts or invite targets."
+  },
+  {
+    "path": "post/{postId}/shareUrl",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"shareSourceId\"",
+        "type": "String"
+      },
+      {
+        "name": "\"shareSourceType\"",
+        "type": "int"
+      },
+      {
+        "name": "\"shareDestinationType\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PostShareUrlResponse",
+    "raw_signature": "PostShareUrlResponse L4(@gs.s postId String, @gs.t \"shareSourceId\" String, @gs.t \"shareSourceType\" int, @gs.t \"shareDestinationType\" String);",
+    "category": "posts",
+    "description": "Generate or fetch a share URL for a post."
+  },
+  {
+    "path": "post/{postId}/subscribe",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse z4(@gs.s postId String);",
+    "category": "posts",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "post/{postId}/unsubscribe",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse k2(@gs.s postId String);",
+    "category": "posts",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "post/{postId}/userData",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PostSign",
+    "raw_signature": "PostSign t0(@gs.s postId String);",
+    "category": "posts",
+    "description": "Fetch user-specific data for a post."
+  },
+  {
+    "path": "post/{postId}/userSignType",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "postId",
+        "type": "String"
+      }
+    ],
+    "return_type": "BackendSignType",
+    "raw_signature": "BackendSignType Y4(@gs.s postId String);",
+    "category": "posts",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "comment",
+    "method": "POST",
+    "request_body": "RequestCommentBody",
+    "body_schema": {
+      "commentType": "int",
+      "contentId": "String",
+      "messageData": "MessageData",
+      "messageType": "FeedItemType",
+      "signType": "SignType"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "CommentModel",
+    "raw_signature": "CommentModel Y0(@gs.a RequestCommentBody);",
+    "category": "comments",
+    "description": "Create a new comment."
+  },
+  {
+    "path": "comment",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "CommentModel",
+    "raw_signature": "CommentModel j0(@gs.q MultipartBody.Part, @gs.r Map<String, RequestBody>);",
+    "category": "comments",
+    "description": "Create a new comment."
+  },
+  {
+    "path": "comment/{bowlCommentId}",
+    "method": "DELETE",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "bowlCommentId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ViewHolderModel",
+    "raw_signature": "ViewHolderModel T(@gs.s bowlCommentId String);",
+    "category": "comments",
+    "description": "Delete a comment by id."
+  },
+  {
+    "path": "comment/{commentId}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "commentId",
+        "type": "String"
+      }
+    ],
+    "return_type": "CommentModel",
+    "raw_signature": "CommentModel D4(@gs.s commentId String);",
+    "category": "comments",
+    "description": "Fetch a single comment by id."
+  },
+  {
+    "path": "comment/{commentId}/edit",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "commentId",
+        "type": "String"
+      }
+    ],
+    "return_type": "CommentModel",
+    "raw_signature": "CommentModel D2(@gs.s commentId String, @gs.q MultipartBody.Part, @gs.r Map<String, RequestBody>);",
+    "category": "comments",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "comment/{commentId}/edit",
+    "method": "POST",
+    "request_body": "RequestCommentBody",
+    "body_schema": {
+      "commentType": "int",
+      "contentId": "String",
+      "messageData": "MessageData",
+      "messageType": "FeedItemType",
+      "signType": "SignType"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "commentId",
+        "type": "String"
+      }
+    ],
+    "return_type": "CommentModel",
+    "raw_signature": "CommentModel k3(@gs.s commentId String, @gs.a RequestCommentBody);",
+    "category": "comments",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "comment/{commentId}/replies",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"direction\"",
+        "type": "String"
+      },
+      {
+        "name": "\"timestamp\"",
+        "type": "long"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "commentId",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<CommentModel>",
+    "raw_signature": "List<CommentModel> I1(@gs.s commentId String, @gs.t \"count\" int, @gs.t \"direction\" String, @gs.t \"timestamp\" long);",
+    "category": "comments",
+    "description": "Fetch replies for a comment."
+  },
+  {
+    "path": "comment/{commentId}/shareUrl",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"shareSourceId\"",
+        "type": "String"
+      },
+      {
+        "name": "\"shareSourceType\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "commentId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PostShareUrlResponse",
+    "raw_signature": "PostShareUrlResponse b3(@gs.s commentId String, @gs.t \"shareSourceId\" String, @gs.t \"shareSourceType\" int);",
+    "category": "comments",
+    "description": "Generate or fetch a share URL for a comment."
+  },
+  {
+    "path": "comment/{commentId}/userData",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "commentId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PostSign",
+    "raw_signature": "PostSign R4(@gs.s commentId String);",
+    "category": "comments",
+    "description": "Fetch user-specific data for a comment."
+  },
+  {
+    "path": "comment/{comment_id}/dislike",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "comment_id",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> q4(@gs.s comment_id String);",
+    "category": "comments",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "comment/{comment_id}/like",
+    "method": "POST",
+    "request_body": "SignTypeRequestBody",
+    "body_schema": {
+      "reactionType": "ReactionType",
+      "signType": "SignType"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "comment_id",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> W1(@gs.s comment_id String, @gs.a SignTypeRequestBody);",
+    "category": "comments",
+    "description": "React to or like a comment."
+  },
+  {
+    "path": "thread",
+    "method": "POST",
+    "request_body": "ThreadModel",
+    "body_schema": {
+      "feedId": "String",
+      "signType": "Integer",
+      "sourceContentId": "String",
+      "sourceContentType": "Integer",
+      "userId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "UserThreadModel",
+    "raw_signature": "UserThreadModel r4(@gs.a ThreadModel);",
+    "category": "threads-dm",
+    "description": "Create a direct message thread."
+  },
+  {
+    "path": "thread/wave",
+    "method": "POST",
+    "request_body": "ThreadModel",
+    "body_schema": {
+      "feedId": "String",
+      "signType": "Integer",
+      "sourceContentId": "String",
+      "sourceContentType": "Integer",
+      "userId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "UserThreadModel",
+    "raw_signature": "UserThreadModel X1(@gs.a ThreadModel);",
+    "category": "threads-dm",
+    "description": "Create or send a wave thread request."
+  },
+  {
+    "path": "thread/{threadId}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "UserThreadModel",
+    "raw_signature": "UserThreadModel o2(@gs.s threadId String);",
+    "category": "threads-dm",
+    "description": "Fetch a direct message thread by id."
+  },
+  {
+    "path": "thread/{threadId}/accept",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "UserThreadModel",
+    "raw_signature": "UserThreadModel D3(@gs.s threadId String);",
+    "category": "threads-dm",
+    "description": "Accept a thread request."
+  },
+  {
+    "path": "thread/{threadId}/archive",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse b1(@gs.s threadId String);",
+    "category": "threads-dm",
+    "description": "Archive a thread."
+  },
+  {
+    "path": "thread/{threadId}/blockUser",
+    "method": "POST",
+    "request_body": "BlockUserModel",
+    "body_schema": {
+      "internalUserId": "String",
+      "reason": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse X3(@gs.s threadId String, @gs.a BlockUserModel);",
+    "category": "threads-dm",
+    "description": "Block a user from the thread context."
+  },
+  {
+    "path": "thread/{threadId}/cancel",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse n4(@gs.s threadId String);",
+    "category": "threads-dm",
+    "description": "Cancel a pending thread request."
+  },
+  {
+    "path": "thread/{threadId}/leave",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse a2(@gs.s threadId String);",
+    "category": "threads-dm",
+    "description": "Leave a thread."
+  },
+  {
+    "path": "thread/{threadId}/message",
+    "method": "POST",
+    "request_body": "MessageData",
+    "body_schema": {
+      "linkPreviewDisabled": "Boolean",
+      "text": "String",
+      "url": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ChatPostModel",
+    "raw_signature": "ChatPostModel T0(@gs.s threadId String, @gs.a MessageData);",
+    "category": "threads-dm",
+    "description": "Send a message to a thread."
+  },
+  {
+    "path": "thread/{threadId}/messages",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"startTimestamp\"",
+        "type": "long"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<ChatPostModel>",
+    "raw_signature": "List<ChatPostModel> Q3(@gs.s threadId String, @gs.t \"startTimestamp\" long);",
+    "category": "threads-dm",
+    "description": "Fetch messages from a thread."
+  },
+  {
+    "path": "thread/{threadId}/messages",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<ChatPostModel>",
+    "raw_signature": "List<ChatPostModel> t3(@gs.s threadId String);",
+    "category": "threads-dm",
+    "description": "Fetch messages from a thread."
+  },
+  {
+    "path": "thread/{threadId}/reject",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse y3(@gs.s threadId String);",
+    "category": "threads-dm",
+    "description": "Reject a thread request."
+  },
+  {
+    "path": "thread/{threadId}/restore",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "threadId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse W(@gs.s threadId String);",
+    "category": "threads-dm",
+    "description": "Restore an archived thread."
+  },
+  {
+    "path": "room/{id}/recordingListeners",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse B0(@gs.s id String);",
+    "category": "rooms",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "room/{roomId}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ConvoRoomModel",
+    "raw_signature": "ConvoRoomModel J2(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "room/{roomId}",
+    "method": "DELETE",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse a3(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Delete the target resource."
+  },
+  {
+    "path": "room/{roomId}/insights",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "RoomInsightsResponse",
+    "raw_signature": "RoomInsightsResponse x0(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "room/{roomId}/join",
+    "method": "POST",
+    "request_body": "JoinRoomBody",
+    "body_schema": {
+      "modeIfEmpty": "Integer",
+      "topicIfEmpty": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "JoinRoomResponse",
+    "raw_signature": "JoinRoomResponse u2(@gs.s roomId String, @gs.a JoinRoomBody);",
+    "category": "rooms",
+    "description": "Join a room, optionally providing defaults if the room is empty."
+  },
+  {
+    "path": "room/{roomId}/listenInvites",
+    "method": "POST",
+    "request_body": "UserIdRequest",
+    "body_schema": {
+      "userId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> g2(@gs.s roomId String, @gs.a UserIdRequest);",
+    "category": "rooms",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "room/{roomId}/listenRequest",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> A2(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "room/{roomId}/media",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "MediaLinkResponse",
+    "raw_signature": "MediaLinkResponse P2(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "room/{roomId}/media",
+    "method": "DELETE",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"type\"",
+        "type": "int"
+      },
+      {
+        "name": "\"url\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse p1(@gs.s roomId String, @gs.t \"type\" int, @gs.t \"url\" String);",
+    "category": "rooms",
+    "description": "Delete the target resource."
+  },
+  {
+    "path": "room/{roomId}/media/images",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<ScheduledRoomMediaSource>",
+    "raw_signature": "ArrayList<ScheduledRoomMediaSource> e3(@gs.s roomId String, @gs.q MultipartBody.Part);",
+    "category": "rooms",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "room/{roomId}/media/links",
+    "method": "POST",
+    "request_body": "AddMediaLinkBody",
+    "body_schema": {
+      "links": "ArrayList<String>"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<ScheduledRoomMediaSource>",
+    "raw_signature": "ArrayList<ScheduledRoomMediaSource> J1(@gs.s roomId String, @gs.a AddMediaLinkBody);",
+    "category": "rooms",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "room/{roomId}/moderatorInvites",
+    "method": "POST",
+    "request_body": "UserIdRequest",
+    "body_schema": {
+      "userId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse x2(@gs.s roomId String, @gs.a UserIdRequest);",
+    "category": "rooms",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "room/{roomId}/notInterested",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> L0(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "room/{roomId}/participants",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"listMode\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "RoomListenersResponse",
+    "raw_signature": "RoomListenersResponse i0(@gs.s roomId String, @gs.t \"start\" int, @gs.t \"count\" int, @gs.t \"listMode\" int);",
+    "category": "rooms",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "room/{roomId}/participants/{userId}",
+    "method": "DELETE",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      },
+      {
+        "name": "userId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse R(@gs.s roomId String, @gs.s userId String);",
+    "category": "rooms",
+    "description": "Delete the target resource."
+  },
+  {
+    "path": "room/{roomId}/participants/{userId}/muteRequest",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      },
+      {
+        "name": "userId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse D1(@gs.s roomId String, @gs.s userId String);",
+    "category": "rooms",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "room/{roomId}/seniorListeners",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "SeniorListenersResponse",
+    "raw_signature": "SeniorListenersResponse I3(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "room/{roomId}/shareUrl",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "LinkResponse",
+    "raw_signature": "LinkResponse d3(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Share the target resource."
+  },
+  {
+    "path": "room/{roomId}/speakInvites",
+    "method": "POST",
+    "request_body": "UserIdRequest",
+    "body_schema": {
+      "userId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse G3(@gs.s roomId String, @gs.a UserIdRequest);",
+    "category": "rooms",
+    "description": "Create or submit a new resource."
+  },
+  {
+    "path": "room/{roomId}/speakRequest",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ConvoRoomModel",
+    "raw_signature": "ConvoRoomModel C3(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "room/{roomId}/subscription",
+    "method": "DELETE",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse Q4(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Delete the target resource."
+  },
+  {
+    "path": "room/{roomId}/subscription",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "roomId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse w1(@gs.s roomId String);",
+    "category": "rooms",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "rooms",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"lists\"",
+        "type": "String"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"topic\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "RoomResponse",
+    "raw_signature": "RoomResponse E0(@gs.t \"count\" int, @gs.t \"lists\" String, @gs.t \"start\" int, @gs.t \"topic\" String);",
+    "category": "rooms",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "rooms",
+    "method": "POST",
+    "request_body": "ConvoRoomCreateBody",
+    "body_schema": {
+      "feedId": "String",
+      "invites": "ArrayList<String>",
+      "moderators": "ArrayList<String>",
+      "participants": "ArrayList<String>",
+      "topic": "String",
+      "topicDescription": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ConvoRoomModel",
+    "raw_signature": "ConvoRoomModel e4(@gs.a ConvoRoomCreateBody);",
+    "category": "rooms",
+    "description": "Create a new room."
+  },
+  {
+    "path": "rooms/top",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ConvoTopRoomsResponse",
+    "raw_signature": "ConvoTopRoomsResponse p3();",
+    "category": "rooms",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "company/allowedEmailDomains",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "List<String>",
+    "raw_signature": "List<String> B2();",
+    "category": "companies",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "company/peopleYouMayKnow",
+    "method": "POST",
+    "request_body": "VerificationBody",
+    "body_schema": {
+      "email": "String",
+      "linkedinApikey": "String",
+      "code": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "PymkResponse",
+    "raw_signature": "PymkResponse L1(@gs.a VerificationBody);",
+    "category": "companies",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "company/peopleYouMayKnowSSO",
+    "method": "POST",
+    "request_body": "ValidateUserRequestBody",
+    "body_schema": {
+      "phoneValidationCode": "String",
+      "provider": "String",
+      "data": "ProviderData",
+      "apikey": "String",
+      "companyLinkedinId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "PymkResponse",
+    "raw_signature": "PymkResponse q2(@gs.a ValidateUserRequestBody);",
+    "category": "companies",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "companies/searchAutocomplete",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      },
+      {
+        "name": "\"subtype\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<String>",
+    "raw_signature": "ArrayList<String> A1(@gs.t \"q\" String, @gs.t \"subtype\" int);",
+    "category": "companies",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "companies/{companyId}/followState",
+    "method": "POST",
+    "request_body": "CompanyFollowState",
+    "body_schema": {
+      "followCompany": "boolean",
+      "jobAlerts": "boolean"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "companyId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse Y2(@gs.s companyId String, @gs.a CompanyFollowState);",
+    "category": "companies",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "companies/{companyId}/icon",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "companyId",
+        "type": "String"
+      }
+    ],
+    "return_type": "Company",
+    "raw_signature": "Company f2(@gs.s companyId String);",
+    "category": "companies",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "companies/{companyId}/pinnedPosts",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "companyId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<PostModel>",
+    "raw_signature": "ArrayList<PostModel> c5(@gs.s companyId String);",
+    "category": "companies",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "companies/{companyId}/posts",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"category\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "companyId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<PostModel>",
+    "raw_signature": "ArrayList<PostModel> i4(@gs.s companyId String, @gs.t \"start\" int, @gs.t \"count\" int, @gs.t \"category\" String);",
+    "category": "companies",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "companies/{companyId}/profile",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "companyId",
+        "type": "String"
+      }
+    ],
+    "return_type": "Company",
+    "raw_signature": "Company s0(@gs.s companyId String);",
+    "category": "companies",
+    "description": "Fetch profile data."
+  },
+  {
+    "path": "companies/{companyId}/pymk",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "companyId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PymkResponse",
+    "raw_signature": "PymkResponse O0(@gs.s companyId String);",
+    "category": "companies",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "companies/{companyId}/recommendedPosts",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "companyId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<PostModel>",
+    "raw_signature": "ArrayList<PostModel> x3(@gs.s companyId String);",
+    "category": "companies",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "companies/{companyId}/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"search\"",
+        "type": "String"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "companyId",
+        "type": "String"
+      }
+    ],
+    "return_type": "CompanySearchResponse",
+    "raw_signature": "CompanySearchResponse s2(@gs.s companyId String, @gs.t \"search\" String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "companies",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "contacts/findCoworkers",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"limit\"",
+        "type": "int"
+      },
+      {
+        "name": "\"search\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<BackendContactForInvites>",
+    "raw_signature": "List<BackendContactForInvites> r0(@gs.t \"start\" int, @gs.t \"limit\" int, @gs.t \"search\" String);",
+    "category": "contacts",
+    "description": "Search or fetch coworkers from contacts."
+  },
+  {
+    "path": "contacts/findSuggestedCoworkers",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"limit\"",
+        "type": "int"
+      },
+      {
+        "name": "\"search\"",
+        "type": "String"
+      },
+      {
+        "name": "\"activeContacts\"",
+        "type": "boolean"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<BackendContactForInvites>",
+    "raw_signature": "List<BackendContactForInvites> h0(@gs.t \"start\" int, @gs.t \"limit\" int, @gs.t \"search\" String, @gs.t \"activeContacts\" boolean);",
+    "category": "contacts",
+    "description": "Fetch suggested coworkers from contacts."
+  },
+  {
+    "path": "contacts/findUsersInAddressBook",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"limit\"",
+        "type": "int"
+      },
+      {
+        "name": "\"search\"",
+        "type": "String"
+      },
+      {
+        "name": "\"activeContacts\"",
+        "type": "boolean"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<BackendContactForInvites>",
+    "raw_signature": "List<BackendContactForInvites> o3(@gs.t \"start\" int, @gs.t \"limit\" int, @gs.t \"search\" String, @gs.t \"activeContacts\" boolean);",
+    "category": "contacts",
+    "description": "Find existing users in the uploaded address book."
+  },
+  {
+    "path": "notifications/{notificationId}/content",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "notificationId",
+        "type": "String"
+      }
+    ],
+    "return_type": "NotificationContent",
+    "raw_signature": "NotificationContent r1(@gs.s notificationId String);",
+    "category": "notifications",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "discovery/combinedModules",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"moduleTypes\"",
+        "type": "String"
+      },
+      {
+        "name": "\"timeFilterType\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "DiscoveryModulesResponse",
+    "raw_signature": "DiscoveryModulesResponse h4(@gs.t \"moduleTypes\" String, @gs.t \"timeFilterType\" int);",
+    "category": "discovery",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "discovery/notInterested",
+    "method": "POST",
+    "request_body": "DiscoveryDismissSuggestionBody",
+    "body_schema": {
+      "f10245id": "String",
+      "type": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> R3(@gs.a DiscoveryDismissSuggestionBody);",
+    "category": "discovery",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "discovery/suggestedPosts",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"page\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<PostModel>",
+    "raw_signature": "List<PostModel> h2(@gs.t \"page\" int, @gs.t \"count\" int);",
+    "category": "discovery",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "discovery/{categoryId}/suggestedCategories",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "categoryId",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<BackendBowl>",
+    "raw_signature": "List<BackendBowl> j4(@gs.s categoryId String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "discovery",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "discovery/{discoveryType}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      },
+      {
+        "name": "\"timeFilterType\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "discoveryType",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<BackendBowl>",
+    "raw_signature": "List<BackendBowl> h3(@gs.s discoveryType String, @gs.t \"start\" int, @gs.t \"count\" int, @gs.t \"timeFilterType\" int);",
+    "category": "discovery",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "discovery/{sectionName}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "sectionName",
+        "type": "String"
+      }
+    ],
+    "return_type": "List<BackendBowl>",
+    "raw_signature": "List<BackendBowl> R1(@gs.s sectionName String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "discovery",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "search/comment",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"search\"",
+        "type": "String"
+      },
+      {
+        "name": "\"paginationKey\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "MyCommentsResponse",
+    "raw_signature": "MyCommentsResponse n2(@gs.t \"search\" String, @gs.t \"paginationKey\" String);",
+    "category": "search",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "search/crowdContent",
+    "method": "POST",
+    "request_body": "SearchBody",
+    "body_schema": {
+      "paginationKey": "String",
+      "search": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "MyPostsResponse",
+    "raw_signature": "MyPostsResponse u4(@gs.a SearchBody);",
+    "category": "search",
+    "description": "Search crowd content."
+  },
+  {
+    "path": "search/post",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"search\"",
+        "type": "String"
+      },
+      {
+        "name": "\"paginationKey\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "MyPostsResponse",
+    "raw_signature": "MyPostsResponse o1(@gs.t \"search\" String, @gs.t \"paginationKey\" String);",
+    "category": "search",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "cards/{cardId}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "cardId",
+        "type": "String"
+      }
+    ],
+    "return_type": "Card",
+    "raw_signature": "Card E1(@gs.s cardId String);",
+    "category": "cards-polls",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "cards/{cardId}/trackOpen",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "cardId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> c1(@gs.s cardId String);",
+    "category": "cards-polls",
+    "description": "Track an analytics or activity event."
+  },
+  {
+    "path": "cards/{cardId}/vote",
+    "method": "POST",
+    "request_body": "VotePollBody",
+    "body_schema": {
+      "variant": "Integer"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "cardId",
+        "type": "String"
+      }
+    ],
+    "return_type": "CardContent",
+    "raw_signature": "CardContent T2(@gs.s cardId String, @gs.a VotePollBody);",
+    "category": "cards-polls",
+    "description": "Vote on a card variant or poll."
+  },
+  {
+    "path": "crowd",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "List<CrowdGroup>",
+    "raw_signature": "List<CrowdGroup> R2();",
+    "category": "crowds",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "crowds/listWithBowls",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ArrayList<BackendBowl>",
+    "raw_signature": "ArrayList<BackendBowl> H4();",
+    "category": "crowds",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "education/degreeType/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<ea.a>",
+    "raw_signature": "ArrayList<ea.a> M4(@gs.t \"q\" String);",
+    "category": "education",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "education/doctorate/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<EducationSubjectMatter>",
+    "raw_signature": "ArrayList<EducationSubjectMatter> Z4(@gs.t \"q\" String);",
+    "category": "education",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "education/fields/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<SearchResponse>",
+    "raw_signature": "List<SearchResponse> j3(@gs.t \"q\" String);",
+    "category": "education",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "education/roles",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "List<EducationRole>",
+    "raw_signature": "List<EducationRole> K3();",
+    "category": "education",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "education/school/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<CompanySearchModel>",
+    "raw_signature": "List<CompanySearchModel> q3(@gs.t \"q\" String);",
+    "category": "education",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "education/subject/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"type\"",
+        "type": "String"
+      },
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<EducationSubjectMatter>",
+    "raw_signature": "ArrayList<EducationSubjectMatter> F3(@gs.t \"type\" String, @gs.t \"q\" String);",
+    "category": "education",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "experience/companies/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<CompanySearchModel>",
+    "raw_signature": "List<CompanySearchModel> I2(@gs.t \"q\" String);",
+    "category": "experience",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "activities/bookmarks",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "MyPostsResponse",
+    "raw_signature": "MyPostsResponse b5(@gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "activities/comments?sort=byDate",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "MyCommentsResponse",
+    "raw_signature": "MyCommentsResponse u1(@gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "activities/followedCompanies?follow=true&jobAlerts=false",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "CompaniesResponse",
+    "raw_signature": "CompaniesResponse P3();",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "activities/votes",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "MyPostsResponse",
+    "raw_signature": "MyPostsResponse G1(@gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "activities/{query}?sort=byDate",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "",
+        "type": "String"
+      }
+    ],
+    "return_type": "MyPostsResponse",
+    "raw_signature": "MyPostsResponse D0(@gs.s String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "invite/getEmailInviteData",
+    "method": "POST",
+    "request_body": "InviteContactBody",
+    "body_schema": {
+      "contact": "BackendContactForInvites",
+      "place": "String",
+      "relatedItemId": "String",
+      "signType": "SignType"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "TextResponse",
+    "raw_signature": "TextResponse J4(@gs.a InviteContactBody);",
+    "category": "invites",
+    "description": "Build invite data for an email invite."
+  },
+  {
+    "path": "invite/getSMSInviteData",
+    "method": "POST",
+    "request_body": "InviteContactBody",
+    "body_schema": {
+      "contact": "BackendContactForInvites",
+      "place": "String",
+      "relatedItemId": "String",
+      "signType": "SignType"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "TextResponse",
+    "raw_signature": "TextResponse S2(@gs.a InviteContactBody);",
+    "category": "invites",
+    "description": "Build invite data for an SMS invite."
+  },
+  {
+    "path": "invite/link",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"shareDestinationType\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "GetJoinLinkResponse",
+    "raw_signature": "GetJoinLinkResponse c4(@gs.t \"shareDestinationType\" String);",
+    "category": "invites",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "invite/sendInvites",
+    "method": "POST",
+    "request_body": "InviteUserBody",
+    "body_schema": {
+      "countryCode": "String",
+      "invites": "ArrayList<Invite>",
+      "source": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse a0(@gs.a InviteUserBody);",
+    "category": "invites",
+    "description": "Send invites to contacts or users."
+  },
+  {
+    "path": "invite/sendInvites",
+    "method": "POST",
+    "request_body": "BackendContactsBodyForInvites",
+    "body_schema": {
+      "source": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> m1(@gs.a BackendContactsBodyForInvites);",
+    "category": "invites",
+    "description": "Send invites to contacts or users."
+  },
+  {
+    "path": "invites/list",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<InvitedUserResponse>",
+    "raw_signature": "ArrayList<InvitedUserResponse> O3(@gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "invites",
+    "description": "Fetch the list of sent or pending invites."
+  },
+  {
+    "path": "invites/sweepstakesStats",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "SweepstakesStateResponse",
+    "raw_signature": "SweepstakesStateResponse U3();",
+    "category": "invites",
+    "description": "Fetch sweepstakes-related invite statistics."
+  },
+  {
+    "path": "link/getPreview",
+    "method": "POST",
+    "request_body": "PreviewRequestBody",
+    "body_schema": {
+      "checkRecentlyPostedFeedId": "String",
+      "url": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "LinkMetaData",
+    "raw_signature": "LinkMetaData m0(@gs.a PreviewRequestBody);",
+    "category": "link-preview",
+    "description": "Fetch preview metadata for a URL."
+  },
+  {
+    "path": "location/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<LocationSearchResponse>",
+    "raw_signature": "ArrayList<LocationSearchResponse> a1(@gs.t \"q\" String);",
+    "category": "location",
+    "description": "Search locations."
+  },
+  {
+    "path": "mentions/searchCompany",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<CompanyMention>",
+    "raw_signature": "List<CompanyMention> m4(@gs.t \"q\" String);",
+    "category": "mentions",
+    "description": "Search for company mentions by query."
+  },
+  {
+    "path": "news/{news_id}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "news_id",
+        "type": "String"
+      }
+    ],
+    "return_type": "TrendingNews",
+    "raw_signature": "TrendingNews N4(@gs.s news_id String);",
+    "category": "news",
+    "description": "Fetch a news item by id."
+  },
+  {
+    "path": "partnerJobs/defaultState",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "JobsDefaultState",
+    "raw_signature": "JobsDefaultState t2();",
+    "category": "jobs",
+    "description": "Fetch the default state for partner jobs."
+  },
+  {
+    "path": "partnerJobs/fetchJob",
+    "method": "POST",
+    "request_body": "JobDetailsRequestBody",
+    "body_schema": {
+      "contextHolderKey": "String",
+      "listingId": "long"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "PartnerJob",
+    "raw_signature": "PartnerJob x4(@gs.a JobDetailsRequestBody);",
+    "category": "jobs",
+    "description": "Fetch a specific partner job by listing id."
+  },
+  {
+    "path": "partnerJobs/search",
+    "method": "POST",
+    "request_body": "JobSearchRequestBody",
+    "body_schema": {
+      "cursor": "JobResponseCursor",
+      "locationId": "long",
+      "locationType": "String",
+      "searchQuery": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "PartnerJobResponse",
+    "raw_signature": "PartnerJobResponse E2(@gs.a JobSearchRequestBody);",
+    "category": "jobs",
+    "description": "Search partner jobs."
+  },
+  {
+    "path": "partnerJobs/searchLocation",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "JobsFilterDef.QUERY",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<JobsLocation>",
+    "raw_signature": "List<JobsLocation> y0(@gs.t JobsFilterDef.QUERY String);",
+    "category": "jobs",
+    "description": "Search available job locations."
+  },
+  {
+    "path": "partnerJobs/trackImpressions",
+    "method": "POST",
+    "request_body": "JobImpressionBackendBody",
+    "body_schema": {
+      "contextHolderKey": "List<String>"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> P0(@gs.a JobImpressionBackendBody);",
+    "category": "jobs",
+    "description": "Track partner job impression events."
+  },
+  {
+    "path": "partnerJobs/trackOpen",
+    "method": "POST",
+    "request_body": "TrackJobRequestBody",
+    "body_schema": {
+      "nativeJobViewUrlParams": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> W2(@gs.a TrackJobRequestBody);",
+    "category": "jobs",
+    "description": "Track a partner job open event."
+  },
+  {
+    "path": "posts/trackMultipleShares",
+    "method": "POST",
+    "request_body": "TrackShareModel",
+    "body_schema": {
+      "postIDs": "ArrayList<String>",
+      "shareSourceId": "String",
+      "shareSourceType": "Integer",
+      "signType": "SignType"
+    },
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> b2(@gs.a TrackShareModel);",
+    "category": "posts",
+    "description": "Track share events for multiple posts."
+  },
+  {
+    "path": "prompt/{promptId}/vote",
+    "method": "POST",
+    "request_body": "VoteRequest",
+    "body_schema": {
+      "voteId": "String"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "promptId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerIntResponse",
+    "raw_signature": "ServerIntResponse k4(@gs.s promptId String, @gs.a VoteRequest);",
+    "category": "prompts",
+    "description": "Vote on a prompt option."
+  },
+  {
+    "path": "report/{reportId}",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "reportId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ReportedContentResponse",
+    "raw_signature": "ReportedContentResponse J0(@gs.s reportId String);",
+    "category": "reporting",
+    "description": "Fetch reported content by report id."
+  },
+  {
+    "path": "searchsuggest/typeahead",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"input\"",
+        "type": "String"
+      },
+      {
+        "name": "\"source\"",
+        "type": "String"
+      },
+      {
+        "name": "\"version\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<String>",
+    "raw_signature": "List<String> M2(@gs.t \"input\" String, @gs.t \"source\" String, @gs.t \"version\" String);",
+    "category": "search",
+    "description": "Fetch typeahead search suggestions."
+  },
+  {
+    "path": "suggestedQuestionCard/{cardDataId}/validatePosting",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "cardDataId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ValidateSuggestedPostResponse",
+    "raw_signature": "ValidateSuggestedPostResponse Y3(@gs.s cardDataId String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "threads",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [],
+    "return_type": "List<UserThreadModel>",
+    "raw_signature": "List<UserThreadModel> y4();",
+    "category": "threads-dm",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "titles/search",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"q\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "List<String>",
+    "raw_signature": "List<String> l4(@gs.t \"q\" String);",
+    "category": "other",
+    "description": "Search for matching resources."
+  },
+  {
+    "path": "url",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"url\"",
+        "type": "String"
+      },
+      {
+        "name": "\"branch_key\"",
+        "type": "String"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "BranchModel",
+    "raw_signature": "BranchModel W4(@gs.t \"url\" String, @gs.t \"branch_key\" String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "usersWithThingsInCommon",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"type\"",
+        "type": "String"
+      },
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [],
+    "return_type": "ArrayList<User>",
+    "raw_signature": "ArrayList<User> N3(@gs.t \"type\" String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "{content}/{id}/blockCreator",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "content",
+        "type": "String"
+      },
+      {
+        "name": "id",
+        "type": "String"
+      }
+    ],
+    "return_type": "ServerResponse",
+    "raw_signature": "ServerResponse q0(@gs.s content String, @gs.s id String);",
+    "category": "other",
+    "description": "Block a user or target resource."
+  },
+  {
+    "path": "{feedType}/{feedId}/pinnedPostsList",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [
+      {
+        "name": "\"start\"",
+        "type": "int"
+      },
+      {
+        "name": "\"count\"",
+        "type": "int"
+      }
+    ],
+    "path_variables": [
+      {
+        "name": "feedType",
+        "type": "String"
+      },
+      {
+        "name": "feedId",
+        "type": "String"
+      }
+    ],
+    "return_type": "ArrayList<PostModel>",
+    "raw_signature": "ArrayList<PostModel> C4(@gs.s feedType String, @gs.s feedId String, @gs.t \"start\" int, @gs.t \"count\" int);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "{reportType}/{itemId}/report",
+    "method": "POST",
+    "request_body": "ReportBody",
+    "body_schema": {
+      "issueDescription": "String",
+      "issueType": "int"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "reportType",
+        "type": "String"
+      },
+      {
+        "name": "itemId",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> G0(@gs.s reportType String, @gs.s itemId String, @gs.a ReportBody);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "{shareType}/{modelId}/preview",
+    "method": "GET",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "shareType",
+        "type": "String"
+      },
+      {
+        "name": "modelId",
+        "type": "String"
+      }
+    ],
+    "return_type": "PreviewRequestBody",
+    "raw_signature": "PreviewRequestBody W0(@gs.s shareType String, @gs.s modelId String);",
+    "category": "other",
+    "description": "Fetch data from this endpoint."
+  },
+  {
+    "path": "{type_request}/{comment_id}/dislike",
+    "method": "POST",
+    "request_body": null,
+    "body_schema": null,
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "type_request",
+        "type": "String"
+      },
+      {
+        "name": "comment_id",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> U4(@gs.s type_request String, @gs.s comment_id String);",
+    "category": "other",
+    "description": "Submit data to perform an action."
+  },
+  {
+    "path": "{type_request}/{comment_id}/like",
+    "method": "POST",
+    "request_body": "SignTypeRequestBody",
+    "body_schema": {
+      "reactionType": "ReactionType",
+      "signType": "SignType"
+    },
+    "query_parameters": [],
+    "path_variables": [
+      {
+        "name": "type_request",
+        "type": "String"
+      },
+      {
+        "name": "comment_id",
+        "type": "String"
+      }
+    ],
+    "return_type": "b0<Void>",
+    "raw_signature": "b0<Void> O1(@gs.s type_request String, @gs.s comment_id String, @gs.a SignTypeRequestBody);",
+    "category": "other",
+    "description": "React to or like the target resource."
+  }
+]

@@ -1,0 +1,92 @@
+{
+    "scenario_id": "JOIN-001",
+    "title": "Restricted bowl direct-join bypass",
+    "category": "join-flow",
+    "actor_names": [
+        "user_b"
+    ],
+    "steps": [
+        {
+            "name": "restricted bowl direct join attempt",
+            "ok": true,
+            "status_code": null,
+            "bug_signal": false,
+            "details": {
+                "mode": "dry-run",
+                "request": {
+                    "actor": "John Hammond",
+                    "method": "POST",
+                    "url": "https://api.fishbowlapp.com/v4/bowl/69e57540d2388363f6553018/join",
+                    "headers": {
+                        "User-Agent": "Fishbowl/6.30.0-767 (Android 30)",
+                        "app-platform": "Android",
+                        "app-version": "6.30.0",
+                        "Content-Type": "application/json; charset=UTF-8",
+                        "session-key": "3cad69de-a9ba-408d-b0c6-07e7829db2c9"
+                    },
+                    "body": {}
+                }
+            }
+        }
+    ],
+    "bug_signal": false,
+    "needs_review": false,
+    "notes": []
+}
+{
+    "scenario_id": "SEARCH-001",
+    "title": "excludeFromSearch incomplete enforcement matrix",
+    "category": "privacy",
+    "actor_names": [
+        "user_a"
+    ],
+    "steps": [
+        {
+            "name": "direct user search",
+            "ok": true,
+            "status_code": null,
+            "bug_signal": false,
+            "details": {
+                "mode": "dry-run",
+                "request": {
+                    "actor": "Ahmed Mohamed",
+                    "method": "GET",
+                    "url": "https://api.fishbowlapp.com/v4/user/search?includeSelf=true&q=John",
+                    "headers": {
+                        "User-Agent": "Fishbowl/6.30.0-767 (Android 30)",
+                        "app-platform": "Android",
+                        "app-version": "6.30.0",
+                        "Content-Type": "application/json; charset=UTF-8",
+                        "session-key": "a26052ee-f07d-4d55-bd86-ff045eaa72b2"
+                    },
+                    "body": null
+                }
+            }
+        },
+        {
+            "name": "typeahead search",
+            "ok": true,
+            "status_code": null,
+            "bug_signal": false,
+            "details": {
+                "mode": "dry-run",
+                "request": {
+                    "actor": "Ahmed Mohamed",
+                    "method": "GET",
+                    "url": "https://api.fishbowlapp.com/v4/searchsuggest/typeahead?q=Joh",
+                    "headers": {
+                        "User-Agent": "Fishbowl/6.30.0-767 (Android 30)",
+                        "app-platform": "Android",
+                        "app-version": "6.30.0",
+                        "Content-Type": "application/json; charset=UTF-8",
+                        "session-key": "a26052ee-f07d-4d55-bd86-ff045eaa72b2"
+                    },
+                    "body": null
+                }
+            }
+        }
+    ],
+    "bug_signal": false,
+    "needs_review": false,
+    "notes": []
+}

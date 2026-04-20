@@ -1,0 +1,513 @@
+{
+  "source_basis": [
+    "/home/ahmex/Desktop/fishbowl_endpoints_android.md",
+    "/home/ahmex/Documents/fishbowl_source/sources"
+  ],
+  "base_api": "https://api.fishbowlapp.com/v4/",
+  "wire_format": {
+    "enum_serialization": "integer_ordinals",
+    "notes": [
+      "The Android app registers custom Gson adapters for FeedItemType, SignType, and ReactionType.",
+      "Prefer numeric enum values for automation to mimic Android client behavior."
+    ]
+  },
+  "enums": {
+    "FeedItemType": {
+      "TEXT": 0,
+      "PHOTO": 1,
+      "GIF": 2,
+      "SPOTIFY": 3,
+      "GEO": 4,
+      "SYSTEM_MESSAGE": 5,
+      "YOUTUBE": 6,
+      "STICKERS": 7,
+      "TIME": 8,
+      "LOADING": 9,
+      "USER_POLL": 10
+    },
+    "SignType": {
+      "Company": 0,
+      "Location": 1,
+      "Title": 2,
+      "CompanyAndTitle": 3,
+      "Username": 4,
+      "FirstLastName": 5,
+      "STATE_AND_SCHOOL_TYPE": 6,
+      "SUBJECT_AND_SCHOOL_TYPE": 7,
+      "DEACTIVATED_USER": 8,
+      "CONTACT_FIRST_LAST_NAME": 9,
+      "FROM_THE_COMMUNITY": 10
+    },
+    "ReactionType": {
+      "LIKE": 0,
+      "HELPFUL": 1,
+      "SMART": 2,
+      "FUNNY": 3,
+      "UPLIFTING": 4,
+      "DISLIKE": 5
+    },
+    "SourceContentType": {
+      "USER": -1,
+      "POST": 0,
+      "COMMENT": 1,
+      "EXPLORE_USER": 2
+    }
+  },
+  "dto_schemas": {
+    "MessageData": {
+      "type": "object",
+      "fields": {
+        "url": "string|null",
+        "text": "string|null",
+        "linkPreviewDisabled": "boolean|null"
+      }
+    },
+    "PollOptionDto": {
+      "type": "object",
+      "fields": {
+        "text": "string|null"
+      }
+    },
+    "CompanyMention": {
+      "type": "object",
+      "fields": {
+        "aliasId": "string",
+        "name": "string|null",
+        "iconUrl": "string|null"
+      }
+    },
+    "BackendContactForInvites": {
+      "type": "object",
+      "fields": {
+        "_id": "string|null",
+        "userColor": "string|null",
+        "companyName": "string",
+        "firstName": "string|null",
+        "lastName": "string|null",
+        "profileImageUrl": "string|null",
+        "type": "int"
+      },
+      "less_certain_public_fields": {
+        "email": "string|null",
+        "phone": "string|null",
+        "userThreadId": "string|null",
+        "isInvited": "boolean",
+        "adapterPosition": "int",
+        "contactType": "int"
+      }
+    },
+    "Invite": {
+      "type": "object",
+      "fields": {
+        "contactId": "string|null",
+        "firstName": "string|null",
+        "lastName": "string|null",
+        "email": "string|null",
+        "phone": "string|null",
+        "type": "integer|null"
+      }
+    },
+    "JobResponseCursor": {
+      "type": "object",
+      "fields": {
+        "nextPageNumber": "int",
+        "nextPageCursor": "string|null"
+      }
+    }
+  },
+  "endpoints": {
+    "POST /post": {
+      "body_class": "RequestPostBody",
+      "body_schema": {
+        "feedId": "string|null",
+        "messageData": "MessageData",
+        "messageType": "int",
+        "answers": ["PollOptionDto"],
+        "signType": "int|null",
+        "suggestedQuestionCardId": "string|null",
+        "userDefinedMentions": ["CompanyMention"],
+        "voteEndDate": "string|null"
+      },
+      "examples": {
+        "text_post": {
+          "feedId": "feed123",
+          "messageData": {
+            "text": "hello world",
+            "url": null,
+            "linkPreviewDisabled": false
+          },
+          "messageType": 0,
+          "signType": 0,
+          "answers": [],
+          "suggestedQuestionCardId": null,
+          "userDefinedMentions": [],
+          "voteEndDate": null
+        },
+        "poll_post": {
+          "feedId": "feed123",
+          "messageData": {
+            "text": "Which one?",
+            "url": null,
+            "linkPreviewDisabled": false
+          },
+          "messageType": 10,
+          "signType": 5,
+          "answers": [
+            { "text": "Option A" },
+            { "text": "Option B" }
+          ],
+          "suggestedQuestionCardId": null,
+          "userDefinedMentions": [],
+          "voteEndDate": "2026-04-20T12:00:00Z"
+        }
+      }
+    },
+    "POST /post/{postId}/edit": {
+      "body_class": "RequestPostBody",
+      "body_schema": {
+        "feedId": "string|null",
+        "messageData": "MessageData",
+        "messageType": "int",
+        "answers": ["PollOptionDto"],
+        "signType": "int|null",
+        "suggestedQuestionCardId": "string|null",
+        "userDefinedMentions": ["CompanyMention"],
+        "voteEndDate": "string|null"
+      }
+    },
+    "POST /comment": {
+      "body_class": "RequestCommentBody",
+      "body_schema": {
+        "commentType": "int",
+        "contentId": "string|null",
+        "messageData": "MessageData",
+        "messageType": "int",
+        "signType": "int|null"
+      },
+      "examples": {
+        "default": {
+          "commentType": 0,
+          "contentId": "post123",
+          "messageData": {
+            "text": "reply text",
+            "url": null,
+            "linkPreviewDisabled": false
+          },
+          "messageType": 0,
+          "signType": 5
+        }
+      }
+    },
+    "POST /thread": {
+      "body_class": "ThreadModel",
+      "body_schema": {
+        "feedId": "string|null",
+        "sourceContentId": "string|null",
+        "sourceContentType": "integer|null",
+        "signType": "integer|null",
+        "userId": "string|null"
+      },
+      "examples": {
+        "from_post": {
+          "feedId": "feed123",
+          "sourceContentId": "post123",
+          "sourceContentType": 0,
+          "signType": 5,
+          "userId": "user123"
+        },
+        "user_dm": {
+          "feedId": null,
+          "sourceContentId": null,
+          "sourceContentType": -1,
+          "signType": 0,
+          "userId": "user123"
+        }
+      }
+    },
+    "POST /thread/wave": {
+      "body_class": "ThreadModel",
+      "body_schema": {
+        "feedId": "string|null",
+        "sourceContentId": "string|null",
+        "sourceContentType": "integer|null",
+        "signType": "integer|null",
+        "userId": "string|null"
+      }
+    },
+    "POST /thread/{threadId}/message": {
+      "body_class": "MessageData",
+      "body_schema": {
+        "text": "string|null",
+        "url": "string|null",
+        "linkPreviewDisabled": "boolean|null"
+      },
+      "examples": {
+        "default": {
+          "text": "hey there",
+          "url": null,
+          "linkPreviewDisabled": false
+        }
+      }
+    },
+    "POST /room/{roomId}/join": {
+      "body_class": "JoinRoomBody",
+      "body_schema": {
+        "modeIfEmpty": "integer|null",
+        "topicIfEmpty": "string|null"
+      },
+      "examples": {
+        "default": {
+          "modeIfEmpty": 0,
+          "topicIfEmpty": "General"
+        }
+      }
+    },
+    "POST /rooms": {
+      "body_class": "ConvoRoomCreateBody",
+      "body_schema": {
+        "feedId": "string",
+        "topic": "string",
+        "topicDescription": "string",
+        "invites": ["string"],
+        "moderators": ["string"],
+        "participants": ["string"]
+      },
+      "examples": {
+        "default": {
+          "feedId": "feed123",
+          "topic": "Hiring",
+          "topicDescription": "",
+          "invites": [],
+          "moderators": [],
+          "participants": ["user1", "user2"]
+        }
+      }
+    },
+    "POST /post/{postId}/answerOption": {
+      "body_class": "PollVoteBody",
+      "body_schema": {
+        "optionId": "string"
+      },
+      "examples": {
+        "default": {
+          "optionId": "option123"
+        }
+      }
+    },
+    "POST /cards/{cardId}/vote": {
+      "body_class": "VotePollBody",
+      "body_schema": {
+        "variant": "integer|null"
+      },
+      "examples": {
+        "default": {
+          "variant": 1
+        }
+      }
+    },
+    "POST /feed/{feedId}/searchWithComments": {
+      "body_class": "SearchBody",
+      "body_schema": {
+        "search": "string|null",
+        "paginationKey": "string|null"
+      },
+      "examples": {
+        "default": {
+          "search": "layoffs",
+          "paginationKey": null
+        }
+      }
+    },
+    "POST /search/crowdContent": {
+      "body_class": "SearchBody",
+      "body_schema": {
+        "search": "string|null",
+        "paginationKey": "string|null"
+      },
+      "examples": {
+        "default": {
+          "search": "layoffs",
+          "paginationKey": null
+        }
+      }
+    },
+    "POST /invite/getEmailInviteData": {
+      "body_class": "InviteContactBody",
+      "body_schema": {
+        "contact": "BackendContactForInvites",
+        "place": "string",
+        "relatedItemId": "string|null",
+        "signType": "int|null"
+      },
+      "examples": {
+        "default": {
+          "contact": {
+            "_id": "contact123",
+            "companyName": "Acme",
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "type": 0
+          },
+          "place": "in_app",
+          "relatedItemId": "post123",
+          "signType": 0
+        }
+      }
+    },
+    "POST /invite/getSMSInviteData": {
+      "body_class": "InviteContactBody",
+      "body_schema": {
+        "contact": "BackendContactForInvites",
+        "place": "string",
+        "relatedItemId": "string|null",
+        "signType": "int|null"
+      }
+    },
+    "POST /invite/sendInvites": {
+      "body_class": "InviteUserBody",
+      "body_schema": {
+        "countryCode": "string|null",
+        "source": "string|null",
+        "invites": ["Invite"]
+      },
+      "examples": {
+        "default": {
+          "countryCode": "+1",
+          "source": "bowl",
+          "invites": [
+            {
+              "contactId": "c1",
+              "firstName": "Jane",
+              "lastName": "Doe",
+              "email": "jane@example.com",
+              "phone": "+15555555555",
+              "type": 0
+            }
+          ]
+        }
+      }
+    },
+    "POST /link/getPreview": {
+      "body_class": "PreviewRequestBody",
+      "body_schema": {
+        "url": "string|null",
+        "checkRecentlyPostedFeedId": "string|null"
+      },
+      "examples": {
+        "default": {
+          "url": "https://example.com",
+          "checkRecentlyPostedFeedId": "feed123"
+        }
+      }
+    },
+    "POST /post/{postId}/like": {
+      "body_class": "SignTypeRequestBody",
+      "body_schema": {
+        "reactionType": "int|null",
+        "signType": "int|null"
+      },
+      "examples": {
+        "default": {
+          "reactionType": 0,
+          "signType": 0
+        }
+      }
+    },
+    "POST /comment/{comment_id}/like": {
+      "body_class": "SignTypeRequestBody",
+      "body_schema": {
+        "reactionType": "int|null",
+        "signType": "int|null"
+      }
+    },
+    "POST /partnerJobs/fetchJob": {
+      "body_class": "JobDetailsRequestBody",
+      "body_schema": {
+        "contextHolderKey": "string",
+        "listingId": "long"
+      },
+      "examples": {
+        "default": {
+          "contextHolderKey": "some-context",
+          "listingId": 123456
+        }
+      }
+    },
+    "POST /partnerJobs/search": {
+      "body_class": "JobSearchRequestBody",
+      "body_schema": {
+        "cursor": "JobResponseCursor",
+        "locationId": "long",
+        "locationType": "string",
+        "searchQuery": "string"
+      },
+      "examples": {
+        "default": {
+          "cursor": {
+            "nextPageNumber": 1,
+            "nextPageCursor": "opaque-token"
+          },
+          "locationId": 123,
+          "locationType": "city",
+          "searchQuery": "software engineer"
+        }
+      }
+    },
+    "POST /partnerJobs/trackImpressions": {
+      "body_class": "JobImpressionBackendBody",
+      "body_schema": {
+        "contextHolderKey": ["string"]
+      },
+      "examples": {
+        "default": {
+          "contextHolderKey": ["tracking-id-1", "tracking-id-2"]
+        }
+      }
+    },
+    "POST /partnerJobs/trackOpen": {
+      "body_class": "TrackJobRequestBody",
+      "body_schema": {
+        "nativeJobViewUrlParams": "string"
+      },
+      "examples": {
+        "default": {
+          "nativeJobViewUrlParams": "some-query-or-tracking-string"
+        }
+      }
+    },
+    "POST /posts/trackMultipleShares": {
+      "body_class": "TrackShareModel",
+      "body_schema": {
+        "postIDs": ["string"],
+        "shareSourceId": "string",
+        "shareSourceType": "integer",
+        "signType": "int|null"
+      },
+      "examples": {
+        "default": {
+          "postIDs": ["post1", "post2"],
+          "shareSourceId": "source123",
+          "shareSourceType": 0,
+          "signType": 0
+        }
+      }
+    },
+    "POST /prompt/{promptId}/vote": {
+      "body_class": "VoteRequest",
+      "body_schema": {
+        "voteId": "string"
+      },
+      "examples": {
+        "default": {
+          "voteId": "vote123"
+        }
+      }
+    }
+  },
+  "python_notes": {
+    "prefer_numeric_enums": true,
+    "omit_nulls_when_possible": true,
+    "default_content_type": "application/json",
+    "multipart_warning": "Some post/comment creation/edit flows also have multipart variants in the markdown. This spec documents the recovered JSON-body variants."
+  }
+}

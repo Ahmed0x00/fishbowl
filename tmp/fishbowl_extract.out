@@ -1,0 +1,66 @@
+MATCH: http.post("/public/newsletter/subscribe",y)},m.\u0275fac=function(b){return new(b||m)(g.LFG(d.eN))},m.\u0275prov=g.Yz7({token:m,factory:m.\u0275fac,providedIn:"root"}),m}(),o=n(94251),t=n(8952),r=n(23396)
+---
+MATCH: http.post(V.url+"/api/amp",{event_type:"$identify",user_id:F,device_id:this.deviceId,event_properties:{},appVersion:V.version,user_properties:T,platform:this.appService.isMobile?"Mobile Web":"Web"}).toPromise().catch(function(z){return console.error(z)})]}})})},Object.defineProperty(j.prototype,"deviceId",{get:function(){var T=this.amplitude.getInstance()
+---
+MATCH: http.get(r?"/feed/"+o+"/posts?sort=byDate&skipSystemMessages=true&start="+20*(t-1)+"&count=20"+(c?"&category="+c:"")+(l?"&showFeaturedPost=true":"")+" ":"/public/feeds/"+o+"/posts?page="+t+(a?"&accessCode="+a:""))},s.prototype.getBowlMetadata=function(o,t,r,l){var a={v:2}
+---
+MATCH: http.get(t?"/feed/"+o:"/public/feeds/"+o,{params:a})},s.prototype.getBowlCompanies=function(o,t,r){return this.http.get(t?"/bowl/"+o+"/usersCompanyProfiles":"/public/feeds/"+o+"/companies"+(r?"?accessCode="+r:""))},s.prototype.getBowlSchools=function(o){return this.http.get("/bowl/"+o+"/schoolsInBowl")},s.prototype.getBowlsToExplore=function(o,t,r){return this.http.get(t?"/bowl/suggested?extended=false&inc
+---
+MATCH: http.get("/bowl/list",{params:r})},s.prototype.getCrowd=function(o){return this.http.get("/crowd/"+o)},s.prototype.getBowlRecentPost=function(o){return this.http.get("/public/feeds/"+o+"/samplePost")},s.prototype.getRecommendedPosts=function(o){return this.http.get("/feed/"+o+"/recommendedPosts")},s.prototype.searchBowlThreads=function(o,t,r){return void 0===t&&(t=0),void 0===r&&(r=""),this.http.post("/fee
+---
+MATCH: http.get("/public/feeds/"+o+"/networkingUsers?page="+(t+1)).pipe((0,h.U)(function(r){return{profiles:r.profiles.map(function(l){return new e.I(l)}),totalPages:r.totalPages}}))},s.prototype.getBowlNetworkingAvatars=function(o){return this.http.get("/bowl/"+o+"/networkingUsersImagesExample")},s.prototype.getFeedMeta=function(o){return this.http.get("/feed/"+o+"/meta")},s.prototype.getBowlPinnedPosts=function
+---
+MATCH: http.get(this.authService.isAuthorized?"/feed/"+o+"/pinnedPosts":"/public/feeds/"+o+"/pinnedPosts")},s.prototype.getBowlAllPinnedPosts=function(o,t,r){return this.http.get("/feed/"+o+"/pinnedPostsList",{params:{start:t,count:r}})},s.prototype.requestBowlJoin=function(o,t){return this.http.post("/bowl/"+o+"/requestJoin",t)},s.prototype.changeBowlJoinMode=function(o,t){return this.http.post("/bowl/"+o+"/chan
+---
+MATCH: http.get("/public/posts/"+d+"/comments?page="+s+"&sort=likes")},g.prototype.getPostComments=function(d,s,o,t,r){void 0===o&&(o="asc"),void 0===t&&(t=20),void 0===r&&(r=!1)
+---
+MATCH: http.get("/post/"+d+"/comments",Object.keys(l).length?{params:new i.LE({fromObject:l})}:{})},g.prototype.getPostData=function(d){return this.http.get(this.authService.isAuthorized?"/post/"+d:"/public/posts/"+d)},g.prototype.getRecommendedPosts=function(){return this.http.get("/feed/consolidated/recommendedPosts")},g.prototype.getComment=function(d){return this.http.get("/comment/"+d)},g.prototype.getPostRe
+---
+MATCH: http.get("/public/posts/"+d+"/relatedData?relatedDataType=1")},g.prototype.getFeedPosts=function(d,s,o){var t={}
+---
+MATCH: http.post("/comment",d)},g.prototype.getHighlightedComments=function(d,s){return void 0===s&&(s=0),this.http.get(this.authService.isAuthorized?"/post/"+d+"/highlightedComments?higlightType="+s:"/public/posts/"+d+"/highlightedComments")},g.prototype.reportContent=function(d,s,o){return void 0===o&&(o=!1),this.http.post(o?"/comment/"+d+"/report":"/post/"+d+"/report",s)},g.prototype.hasNewPosts=function(d,s){r
+---
+MATCH: http.post("/user/providers/link",{provider:"linkedinv2",data:{apikey:a}})},l.prototype.updateUser=function(a){return this.http.post("/user/update",a)},l.prototype.setAuthKey=function(a){return this.http.post("/api/session",{authKey:a}).toPromise()},l.prototype.invalidateAuthKey=function(){return(0,i.mG)(this,void 0,void 0,function(){var a
+---
+MATCH: http.delete("/api/session").toPromise(),this.http.delete("/api/session2").toPromise()])]}})})},l.\u0275fac=function(c){return new(c||l)(d.LFG(s.eN),d.LFG(o.ki),d.LFG(t._))},l.\u0275prov=d.Yz7({token:l,factory:l.\u0275fac,providedIn:"root"}),l}()},62858:function(v,f,n){"use strict"
+---
+MATCH: http.get("http://localhost:4000/api/timeout-check",{params:{time:"10000"}}).subscribe(function(U){console.log("10000 timeout success")},function(U){console.log("10000 timeout error",U)}),this.http.get("http://localhost:4000/api/timeout-check",{params:{time:"16000"}}).subscribe(function(U){console.log("16000 timeout success")},function(U){console.log("16000 timeout error",U)})):console.log("return")},M.\u02
+---
+MATCH: http.get("/public/category/"+l+(a?"/"+a:"")+"?page="+c+"&relatedDataType=1")},r.prototype.getPrivateCategory=function(l,a,c){return this.http.get("/category/"+l+(a?"/"+a:"")+"?page="+c+"&relatedDataType=1")},r.prototype.getCompanyPublicCategory=function(l,a,c){return this.http.get("/public/company/"+l+"/"+a+"?page="+c+"&relatedDataType=1")},r.prototype.getCompanyPrivateCategory=function(l,a,c){return this.
+---
+MATCH: http.get(I?"/companies/"+R+"/posts?count=20&start="+20*S:"/public/companies/"+R+"/posts?page="+S)},B.prototype.getCompanyMetadata=function(R,S){return this.http.get(S?"/companies/"+R+"/profile":"/public/companies/"+R)},B.prototype.getCompanyRelatedData=function(R){return this.http.get("/public/company/"+R+"/relatedData?relatedDataType=1")},B.prototype.getCompanyCategoryData=function(R,S,I){return this.http
+---
+MATCH: .post("/public/newsletter/subscribe",y)},m.\u0275fac=function(b){return new(b||m)(g.LFG(d.eN))},m.\u0275prov=g.Yz7({token:m,factory:m.\u0275fac,providedIn:"root"}),m}(),o=n(94251),t=n(8952),r=n(23396)
+---
+MATCH: .post(V.url+"/api/amp",{event_type:"$identify",user_id:F,device_id:this.deviceId,event_properties:{},appVersion:V.version,user_properties:T,platform:this.appService.isMobile?"Mobile Web":"Web"}).toPromise().catch(function(z){return console.error(z)})]}})})},Object.defineProperty(j.prototype,"deviceId",{get:function(){var T=this.amplitude.getInstance()
+---
+MATCH: .get(r?"/feed/"+o+"/posts?sort=byDate&skipSystemMessages=true&start="+20*(t-1)+"&count=20"+(c?"&category="+c:"")+(l?"&showFeaturedPost=true":"")+" ":"/public/feeds/"+o+"/posts?page="+t+(a?"&accessCode="+a:""))},s.prototype.getBowlMetadata=function(o,t,r,l){var a={v:2}
+---
+MATCH: .get(t?"/feed/"+o:"/public/feeds/"+o,{params:a})},s.prototype.getBowlCompanies=function(o,t,r){return this.http.get(t?"/bowl/"+o+"/usersCompanyProfiles":"/public/feeds/"+o+"/companies"+(r?"?accessCode="+r:""))},s.prototype.getBowlSchools=function(o){return this.http.get("/bowl/"+o+"/schoolsInBowl")},s.prototype.getBowlsToExplore=function(o,t,r){return this.http.get(t?"/bowl/suggested?extended=false&inc
+---
+MATCH: .get("/bowl/list",{params:r})},s.prototype.getCrowd=function(o){return this.http.get("/crowd/"+o)},s.prototype.getBowlRecentPost=function(o){return this.http.get("/public/feeds/"+o+"/samplePost")},s.prototype.getRecommendedPosts=function(o){return this.http.get("/feed/"+o+"/recommendedPosts")},s.prototype.searchBowlThreads=function(o,t,r){return void 0===t&&(t=0),void 0===r&&(r=""),this.http.post("/fee
+---
+MATCH: .get("/public/feeds/"+o+"/networkingUsers?page="+(t+1)).pipe((0,h.U)(function(r){return{profiles:r.profiles.map(function(l){return new e.I(l)}),totalPages:r.totalPages}}))},s.prototype.getBowlNetworkingAvatars=function(o){return this.http.get("/bowl/"+o+"/networkingUsersImagesExample")},s.prototype.getFeedMeta=function(o){return this.http.get("/feed/"+o+"/meta")},s.prototype.getBowlPinnedPosts=function
+---
+MATCH: .get(this.authService.isAuthorized?"/feed/"+o+"/pinnedPosts":"/public/feeds/"+o+"/pinnedPosts")},s.prototype.getBowlAllPinnedPosts=function(o,t,r){return this.http.get("/feed/"+o+"/pinnedPostsList",{params:{start:t,count:r}})},s.prototype.requestBowlJoin=function(o,t){return this.http.post("/bowl/"+o+"/requestJoin",t)},s.prototype.changeBowlJoinMode=function(o,t){return this.http.post("/bowl/"+o+"/chan
+---
+MATCH: .get("/public/posts/"+d+"/comments?page="+s+"&sort=likes")},g.prototype.getPostComments=function(d,s,o,t,r){void 0===o&&(o="asc"),void 0===t&&(t=20),void 0===r&&(r=!1)
+---
+MATCH: .get("/post/"+d+"/comments",Object.keys(l).length?{params:new i.LE({fromObject:l})}:{})},g.prototype.getPostData=function(d){return this.http.get(this.authService.isAuthorized?"/post/"+d:"/public/posts/"+d)},g.prototype.getRecommendedPosts=function(){return this.http.get("/feed/consolidated/recommendedPosts")},g.prototype.getComment=function(d){return this.http.get("/comment/"+d)},g.prototype.getPostRe
+---
+MATCH: .get("/public/posts/"+d+"/relatedData?relatedDataType=1")},g.prototype.getFeedPosts=function(d,s,o){var t={}
+---
+MATCH: .post("/comment",d)},g.prototype.getHighlightedComments=function(d,s){return void 0===s&&(s=0),this.http.get(this.authService.isAuthorized?"/post/"+d+"/highlightedComments?higlightType="+s:"/public/posts/"+d+"/highlightedComments")},g.prototype.reportContent=function(d,s,o){return void 0===o&&(o=!1),this.http.post(o?"/comment/"+d+"/report":"/post/"+d+"/report",s)},g.prototype.hasNewPosts=function(d,s){r
+---
+MATCH: .post("/user/providers/link",{provider:"linkedinv2",data:{apikey:a}})},l.prototype.updateUser=function(a){return this.http.post("/user/update",a)},l.prototype.setAuthKey=function(a){return this.http.post("/api/session",{authKey:a}).toPromise()},l.prototype.invalidateAuthKey=function(){return(0,i.mG)(this,void 0,void 0,function(){var a
+---
+MATCH: .delete("/api/session").toPromise(),this.http.delete("/api/session2").toPromise()])]}})})},l.\u0275fac=function(c){return new(c||l)(d.LFG(s.eN),d.LFG(o.ki),d.LFG(t._))},l.\u0275prov=d.Yz7({token:l,factory:l.\u0275fac,providedIn:"root"}),l}()},62858:function(v,f,n){"use strict"
+---
+MATCH: .get("http://localhost:4000/api/timeout-check",{params:{time:"10000"}}).subscribe(function(U){console.log("10000 timeout success")},function(U){console.log("10000 timeout error",U)}),this.http.get("http://localhost:4000/api/timeout-check",{params:{time:"16000"}}).subscribe(function(U){console.log("16000 timeout success")},function(U){console.log("16000 timeout error",U)})):console.log("return")},M.\u02
+---
+MATCH: .get("/public/category/"+l+(a?"/"+a:"")+"?page="+c+"&relatedDataType=1")},r.prototype.getPrivateCategory=function(l,a,c){return this.http.get("/category/"+l+(a?"/"+a:"")+"?page="+c+"&relatedDataType=1")},r.prototype.getCompanyPublicCategory=function(l,a,c){return this.http.get("/public/company/"+l+"/"+a+"?page="+c+"&relatedDataType=1")},r.prototype.getCompanyPrivateCategory=function(l,a,c){return this.
+---
+MATCH: .get(I?"/companies/"+R+"/posts?count=20&start="+20*S:"/public/companies/"+R+"/posts?page="+S)},B.prototype.getCompanyMetadata=function(R,S){return this.http.get(S?"/companies/"+R+"/profile":"/public/companies/"+R)},B.prototype.getCompanyRelatedData=function(R){return this.http.get("/public/company/"+R+"/relatedData?relatedDataType=1")},B.prototype.getCompanyCategoryData=function(R,S,I){return this.http
+---
+MATCH: .get("/public/company/"+R+"/"+S+"?page="+I)},B.prototype.getCompanyCategoryDataPrivate=function(R,S,I){return this.http.get("/companies/"+R+"/posts?category="+S+"&count=20&start="+20*(I-1))},B.prototype.getCompanies=function(R){return this.http.get("/companies/?count=20&search=&start="+20*R)},B.prototype.companyAutocompleteSearch=function(R){return this.http.get("/companies/searchAutocomplete?q="+R+"&s
+---
