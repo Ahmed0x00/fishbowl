@@ -2,15 +2,6 @@
   "base_url": "https://api.fishbowlapp.com/v4",
   "created_at_epoch": 1776650323,
   "seed_data": {
-    "ahmed": {
-      "userId": "69e2acfdd94ca357910f7bb5",
-      "feedId": "69e57540d2388363f6553018",
-      "feedName": "Testing Ahmed",
-      "postIds": {
-        "foreign_bowl_post": "69e5875d841149c7aeaf6566",
-        "own_bowl_post": "69e5878ca3a1a2cc8e5df66d"
-      }
-    },
     "john": {
       "userId": "69e241cd2d6f785eee9290ea",
       "feedId": "69e575de1abc9b71e449b9e7",
@@ -23,6 +14,48 @@
     "membership_notes": {
       "john_bowl_has_ahmed_and_john": true,
       "ahmed_bowl_has_john": false
+    },
+    "active_test_feed": {
+      "feedId": "55375ce690f5eebe1d2a0f88",
+      "purpose": "shared feed for post/like/delete workflow across current users"
+    },
+    "current_users": {
+      "john_hammond": {
+        "userId": "69e241cd2d6f785eee9290ea",
+        "email": "mrjohnham2000@gmail.com",
+        "name": "John Hammond",
+        "accountType": "professional"
+      },
+      "ahmed_student": {
+        "userId": "69e223e159765772dde8cf0c",
+        "email": "ali.432210219@edu.helwan.edu.eg",
+        "name": "Ahmed Student",
+        "accountType": "student"
+      },
+      "ahmed_hussein": {
+        "userId": "69e21e84a0c6f0aa6b92ad5a",
+        "email": "mrahmedhussin400@gmail.com",
+        "name": "Ahmed Hussein",
+        "accountType": "professional"
+      },
+      "youssef_mohamed": {
+        "userId": "69e6d92792c299573a5cf73b",
+        "email": "mryoussefmohamed407@gmail.com",
+        "name": "Youssef Mohamed",
+        "accountType": "professional"
+      },
+      "ahmed_tarek": {
+        "userId": "69e57d2320dd3fed247ea5d0",
+        "email": "mrahmedhussin405@gmail.com",
+        "name": "Ahmed Tarek",
+        "accountType": "professional"
+      },
+      "chad_wilkins": {
+        "userId": "69e582519f10384dc0482d01",
+        "email": "chadwilkins88@gmail.com",
+        "name": "chad wilkins",
+        "accountType": "professional"
+      }
     }
   },
   "setup_results": {
@@ -489,7 +522,7 @@
           "threadState": {
             "firstMessageSent": false,
             "lastInternalUserId": null,
-            "lastMessage": "\ud83d\udcac Attached Post",
+            "lastMessage": "💬 Attached Post",
             "lastMessageDate": "2026-04-20T01:58:45.833Z",
             "lastUserSign": ""
           },
@@ -559,7 +592,8 @@
   },
   "notes": [
     "This setup uses seed resources supplied by the user instead of trying to create bowls/posts first.",
-    "If an action fails, the corresponding result is left null and the response is captured under http."
+    "If an action fails, the corresponding result is left null and the response is captured under http.",
+    "Active credential set updated: John Hammond + Ahmed Student + Ahmed Hussein + Youssef Mohamed + Ahmed Tarek + chad wilkins."
   ],
   "dynamic_bowl_testing": {
     "john_bowl_request_mode": {
