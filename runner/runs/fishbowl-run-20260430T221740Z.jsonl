@@ -1,0 +1,1 @@
+{"scenario_id": "JOIN-001", "title": "Restricted bowl direct-join bypass", "category": "join-flow", "actor_names": ["user_b"], "steps": [{"name": "join attempt", "ok": false, "status_code": null, "bug_signal": false, "details": {"error": "Missing resource: ahmed.feedId"}}], "bug_signal": false, "needs_review": true, "notes": []}
