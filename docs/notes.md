@@ -499,3 +499,205 @@ Interpretation:
   - the exact report body shape plus a flow that returns a report id
 
 
+
+## 2026-04-21 bowl deep phase run
+
+### Bowl phase 1 — invite primitive discovery
+
+- admin inviteCode Ahmed bowl -> 401 Invalid auth key
+- admin inviteLink Ahmed bowl -> 401 Invalid auth key
+- outsider inviteCode Ahmed bowl -> 200
+- outsider inviteLink Ahmed bowl -> 400 You've reached your limit of bowls to join. Leave 1 bowl to join another. Bowls are listed by the last time you visited each.
+- admin inviteCode John bowl -> 200
+- admin inviteLink John bowl -> 400 You've reached your limit of bowls to join. Leave 1 bowl to join another. Bowls are listed by the last time you visited each.
+- outsider inviteCode John bowl -> 401 Invalid auth key
+- outsider inviteLink John bowl -> 401 Invalid auth key
+
+### Bowl phase 2 — join-code metadata / validity probing
+
+- getBowlByJoinCode valid code raw -> 200
+- getBowlByJoinCode invalid code raw -> 400 Bowl link data is invalid
+- getBowlByJoinCode valid code alt body -> 400 Incorrect input data
+- getBowlByJoinCode invalid code alt body -> 400 Incorrect input data
+
+### Bowl phase 3 — request-only bypass attempts via code/link/direct paths
+
+- admin changeJoinMode Ahmed bowl -> request-only -> 401 Invalid auth key
+- admin set request settings Ahmed bowl -> 401 Invalid auth key
+- outsider direct join Ahmed bowl -> 406 User already has an access to this bowl
+- outsider joinByCode raw code -> 400 You've reached your limit of bowls to join. Leave 1 bowl to join another. Bowls are listed by the last time you visited each.
+- outsider joinByCode alt joinCode -> 400 Incorrect input data
+- outsider requestJoin baseline Ahmed bowl -> 406 User already has an access to this bowl
+- admin incomingJoinRequests Ahmed bowl -> 401 Invalid auth key
+
+### Bowl phase 4 — requestJoin validation asymmetry
+
+- requestJoin JSON {} -> 406 User already has an access to this bowl
+- requestJoin JSON {'joinReason': ''} -> 406 User already has an access to this bowl
+- requestJoin JSON {'joinReason': '   '} -> 406 User already has an access to this bowl
+- requestJoin JSON {oversized} -> 406 User already has an access to this bowl
+- requestJoin JSON {'joinReason': 'valid reason from phase4'} -> 406 User already has an access to this bowl
+- admin incomingJoinRequests after phase4 -> 401 Invalid auth key
+
+### Bowl phase 5 — ghost-state follow-up
+
+- updateJoinRequestReason ghost write #1 -> 200 success=True
+- updateJoinRequestReason ghost write #2 -> 200 success=True
+- admin incomingJoinRequests after ghost writes -> 401 Invalid auth key
+- member cancelJoinRequest after ghost writes -> 406 User already has an access to this bowl
+- member requestJoin after ghost writes -> 406 User already has an access to this bowl
+- member join after ghost writes -> 406 User already has an access to this bowl
+- admin dismissJoinRequest for John after ghost writes -> 401 Invalid auth key
+- admin approveJoinRequest for John after ghost writes -> 401 Invalid auth key
+
+### Bowl phase conclusions
+
+- Phase 1 recovered invite artifacts: codes=2 links=0
+- code artifact: outsider inviteCode Ahmed bowl :: code=yxzcs
+- code artifact: admin inviteCode John bowl :: code=1yhuq
+
+## 2026-04-21 bowl verification follow-up
+
+### Session/auth sanity checks
+
+- Ahmed on Ahmed bowl incomingJoinRequests -> 401 Invalid auth key
+- John on Ahmed bowl incomingJoinRequests -> 403 You dont have a permission to do this action
+- Ahmed on John bowl incomingJoinRequests -> 401 Invalid auth key
+- John on John bowl incomingJoinRequests -> 200 list_len=0
+
+### Invite-code and join-code verification
+
+- John getBowlByJoinCode yxzcs -> 200 {'_id': '69e57540d2388363f6553018', 'name': 'Testing Ahmed', 'isLocked': False, 'priority': 0, 'background': {'from': 'A46600', 'to': 'D16500'}, 'fishIconColor': '6b0b0b', 'type': 2, 'bowlType': None,
+- John getBowlByJoinCode 1yhuq -> 200 {'_id': '69e575de1abc9b71e449b9e7', 'name': 'Testing John', 'isLocked': False, 'priority': 0, 'background': {'from': 'FFA069', 'to': 'F95267'}, 'fishIconColor': '9d2222', 'type': 2, 'bowlType': None,
+- Ahmed inviteCode own bowl -> 401 Invalid auth key
+- John inviteCode Ahmed bowl -> 200 {'code': 'yxzcs'}
+- Ahmed inviteCode John bowl -> 401 Invalid auth key
+- John inviteCode own bowl -> 200 {'code': '1yhuq'}
+
+### Verification conclusions
+
+- confirmed owner/admin can retrieve invite code on at least one bowl: John inviteCode own bowl
+- getBowlByJoinCode accepts raw `code` and returns bowl metadata for yxzcs (top-level keys: _id,allowedMembershipType,background,bowlType,bowlTypeName,bowlTypes,categories,checklistBowl,companyMentionsEnabled,creationDate,divisions,feedState)
+- getBowlByJoinCode accepts raw `code` and returns bowl metadata for 1yhuq (top-level keys: _id,allowedMembershipType,background,bowlType,bowlTypeName,bowlTypes,categories,checklistBowl,companyMentionsEnabled,creationDate,divisions,feedState)
+
+## 2026-04-21 bowl continued testing
+
+### Phase 4 — unauthorized admin/settings actions (clean pass)
+
+- John incomingJoinRequests on Ahmed bowl -> 403 You dont have a permission to do this action
+- John approveJoinRequest on Ahmed bowl for self -> 403 You dont have a permission to do this action
+- John dismissJoinRequest on Ahmed bowl for self -> 403 You dont have a permission to do this action
+- John approveAllJoinRequests on Ahmed bowl -> 403 You dont have a permission to do this action
+- John dismissAllJoinRequests on Ahmed bowl -> 403 You dont have a permission to do this action
+- John changeJoinMode on Ahmed bowl -> 403 You dont have a permission to do this action
+- John changeRequestToJoinSettings on Ahmed bowl -> 403 You dont have a permission to do this action
+
+### Phase 5 — cross-object / cross-bowl mismatch probes
+
+- John blockUserByComment on Ahmed bowl using John-post + Ahmed-comment -> 400 Incorrect input data
+- John blockUserByPost on Ahmed bowl using John post -> 400 Incorrect input data
+
+### Phase 6 — join-code metadata leak characterization
+
+- John getBowlByJoinCode yxzcs -> 200 {'_id': '69e57540d2388363f6553018', 'name': 'Testing Ahmed', 'isLocked': False, 'priority': 0, 'background': {'from': 'A46600', 'to': 'D16500'}, 'fishIconColor': '6b0b0b'} name=Testing Ahmed id=69e57540d2388363f6553018 type=2 joinMode=1 publicFeed=None
+- John getBowlByJoinCode 1yhuq -> 200 {'_id': '69e575de1abc9b71e449b9e7', 'name': 'Testing John', 'isLocked': False, 'priority': 0, 'background': {'from': 'FFA069', 'to': 'F95267'}, 'fishIconColor': '9d2222'} name=Testing John id=69e575de1abc9b71e449b9e7 type=2 joinMode=1 publicFeed=None
+- John getBowlByJoinCode zzzzz -> 400 Bowl link data is invalid
+
+### Phase 7 — post-membership stale-state retry matrix
+
+- John updateJoinRequestReason stale write A -> 200 success=True
+- John updateJoinRequestReason stale write B -> 200 success=True
+- John requestJoin after stale writes -> 406 User already has an access to this bowl
+- John cancelJoinRequest after stale writes -> 406 User already has an access to this bowl
+- John join after stale writes -> 406 User already has an access to this bowl
+
+### Continued-test conclusions
+
+- John cleanly receives 403 on Ahmed-bowl admin/moderation/settings routes, strengthening that those actions are authz-protected when the session is valid.
+- `getBowlByJoinCode` remains a real metadata exposure surface: a short invite code is enough to recover bowl identity and properties.
+- `updateJoinRequestReason` still behaves inconsistently: it returns 200 success for John on Ahmed's bowl while `join`, `requestJoin`, and `cancelJoinRequest` all say John already has access.
+- Cross-bowl moderation mismatch probes did not bypass here; they should be treated as negative evidence for now, not a finding.
+
+## 2026-04-21 broad non-post surface pass
+
+### User/profile surface
+
+- Ahmed availableDivisions -> 401 Invalid auth key
+- Ahmed bowlsPushState -> 401 Invalid auth key
+- Ahmed currentFeeds -> 401 Invalid auth key
+- Ahmed currentBowls removeSuggestions -> 401 Invalid auth key
+- Ahmed confirmTermsOfUse -> 401 Invalid auth key
+- Ahmed confirmTermsOfUseForLegacyUser -> 200 success=True
+- Ahmed checklist markAsSeen baseline -> 401 Invalid auth key
+- Ahmed changeTitle baseline -> 401 Invalid auth key
+- Ahmed addressBookUpdate minimal -> 401 Invalid auth key
+- Ahmed addressBookUpdate malformed -> 401 Invalid auth key
+
+### Discovery / contacts / networking surface
+
+- Ahmed findCoworkers -> 401 Invalid auth key
+- Ahmed findSuggestedCoworkers -> 401 Invalid auth key
+- Ahmed usersWithThingsInCommon -> 401 Invalid auth key
+- Ahmed searchCompany Tesla -> 401 Invalid auth key
+- Ahmed companies autocomplete Tesla -> 200 list_len=12
+- Ahmed education school search Cairo -> 401 Invalid auth key
+- Ahmed networkingUsersWithThingsInCommon on John bowl -> 401 Invalid auth key
+- John networkingUsersWithThingsInCommon on Ahmed bowl -> 200 list_len=0
+
+### Address-book shape variants
+
+- Ahmed user/addressBook {'emails': ['mrjohnham2000@gmail.com', 'nobody@example.invalid']} -> 401 Invalid auth key
+- Ahmed user/addressBook {'contacts': [{'email': 'mrjohnham2000@gmail.com'}, {'email': 'nobody@example.invalid'}]} -> 401 Invalid auth key
+- Ahmed user/addressBook {'countryCode': 'EG', 'contacts': [{'phoneNumber': '01000000000'}]} -> 401 Invalid auth key
+- Ahmed user/addressBook {'countryCode': 'EG', 'updates': [{'email': 'mrjohnham2000@gmail.com', 'deleted': False}]} -> 401 Invalid auth key
+- Ahmed contacts/findUsersInAddressBook follow-up -> 401 Invalid auth key
+
+### link/getPreview shape probes
+
+- Ahmed link/getPreview {'url': 'https://example.com'} -> 401 Invalid auth key
+- Ahmed link/getPreview {'link': 'https://example.com'} -> 401 Invalid auth key
+- Ahmed link/getPreview {'targetUrl': 'https://example.com'} -> 401 Invalid auth key
+- Ahmed link/getPreview {'url': 'https://example.com', 'feedId': ''} -> 401 Invalid auth key
+- Ahmed link/getPreview {'url': 'https://example.com', 'source': 'post'} -> 401 Invalid auth key
+
+### Broad-pass takeaways
+
+- This pass is meant to widen coverage away from posts and bowls and identify non-post surfaces with either weak validation, surprising data exposure, or request-shape footholds.
+
+## 2026-04-21 john-led broad continuation
+
+### John-valid session probes
+
+- John availableDivisions -> 200 list_len=11
+- John bowlsPushState -> 200 list_len=43
+- John currentFeeds -> 200 list_len=46
+- John currentBowls removeSuggestions -> 200 list_len=40
+- John confirmTermsOfUse -> 200 success=True
+- John confirmTermsOfUseForLegacyUser -> 200 success=True
+- John checklist markAsSeen -> 400 Incorrect input data
+- John changeTitle -> 200 {state}
+- John companies autocomplete Tesla -> 200 list_len=12
+- John education school search Cairo -> 200 list_len=3
+- Anon companies autocomplete Tesla -> 200 list_len=12
+- Anon education school search Cairo -> 401 Invalid auth key
+
+### link/getPreview with John session
+
+- John link/getPreview {'url': 'https://example.com'} -> 200 {description,domain,imageSize,metaType,title}
+- John link/getPreview {'link': 'https://example.com'} -> 500 Cannot read properties of undefined (reading 'match')
+- John link/getPreview {'targetUrl': 'https://example.com'} -> 500 Cannot read properties of undefined (reading 'match')
+- John link/getPreview {'url': 'https://www.wikipedia.org'} -> 200 {description,domain,imageUrl,metaType,title}
+
+### Address-book and discovery with John session
+
+- John user/addressBook {'emails': ['mrjohnham2000@gmail.com', 'nobody@example.invalid']} -> 200 success=True
+- John user/addressBook {'contacts': [{'email': 'mrjohnham2000@gmail.com'}, {'email': 'nobody@example.invalid'}]} -> 200 success=True
+- John user/addressBook {'countryCode': 'EG', 'contacts': [{'phoneNumber': '01000000000'}]} -> 200 success=True
+- John contacts/findUsersInAddressBook -> 200 list_len=0
+
+### Misc discovery/networking with John session
+
+- John findCoworkers -> 200 list_len=0
+- John findSuggestedCoworkers -> 200 list_len=20
+- John usersWithThingsInCommon -> 200 list_len=0
+- John mentions/searchCompany Tesla -> 200 list_len=5
