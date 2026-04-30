@@ -1,0 +1,1 @@
+{"scenario_id": "MOD-001", "title": "Cross-bowl blockUserByComment IDOR", "category": "moderation", "actor_names": ["user_a"], "steps": [{"name": "blockUserByComment", "ok": false, "status_code": null, "bug_signal": false, "details": {"error": "Missing resources", "missing": ["ahmed.feedId"]}}], "bug_signal": false, "needs_review": true, "notes": []}
